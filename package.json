@@ -1,18 +1,23 @@
 {
-	"name": "engineered-skills",
-	"private": true,
-	"description": "Engineered Skills's agent skills for real engineering",
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/engineered-skills/skills"
-	},
-	"license": "MIT",
-	"scripts": {
-		"release": "node scripts/release.mjs",
-		"check-frontmatter": "node scripts/check-frontmatter.mjs"
-	},
-	"packageManager": "npm@10.9.4",
-	"devDependencies": {
-		"yaml": "^2.9.1"
-	}
+  "name": "engineered-skills",
+  "private": true,
+  "description": "Engineered Skills's agent skills for real engineering",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/engineered-skills/skills"
+  },
+  "scripts": {
+    "release": "node scripts/release.mjs",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint scripts skills"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "npm@10.9.4"
 }

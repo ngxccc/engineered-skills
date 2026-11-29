@@ -27,3 +27,6 @@ jobs:
 
       - name: Check frontmatter
         run: npm run check-frontmatter
+
+      - name: Lint JS/MJS scripts
+        run: npm run lint

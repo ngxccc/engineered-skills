@@ -1,30 +1,35 @@
 #!/bin/sh
-# Pre-commit hook to auto-format staged files before committing
+# Pre-commit hook to format and lint staged files with oxfmt and oxlint
 
-# 1. Format Markdown files with Prettier (as mandated by AGENTS.md)
-STAGED_MD=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(md|markdown)$')
-
-if [ -n "$STAGED_MD" ]; then
-  echo "📝 Auto-formatting staged Markdown files with Prettier..."
-  if command -v bun >/dev/null 2>&1; then
-    bunx prettier --write $STAGED_MD 2>/dev/null
+run_tool() {
+  tool="$1"
+  shift
+  if [ -x "./node_modules/.bin/$tool" ]; then
+    "./node_modules/.bin/$tool" "$@"
+  elif command -v "$tool" >/dev/null 2>&1; then
+    "$tool" "$@"
+  elif command -v bunx >/dev/null 2>&1; then
+    bunx "$tool" "$@"
   elif command -v npx >/dev/null 2>&1; then
-    npx prettier --write $STAGED_MD 2>/dev/null
+    npx "$tool" "$@"
+  else
+    return 127
   fi
-  git add $STAGED_MD
+}
+
+STAGED_FMT=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(md|markdown|json|js|mjs|cjs|ts|tsx|jsx|css|html|yml|yaml)$')
+
+if [ -n "$STAGED_FMT" ]; then
+  echo "Formatting staged files with oxfmt..."
+  run_tool oxfmt $STAGED_FMT || exit 1
+  git add $STAGED_FMT
 fi
 
-# 2. Format code and config files with Biome
-STAGED_CODE=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(json|js|mjs|cjs|ts|tsx|jsx|css|html)$')
+STAGED_LINT=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(js|mjs|cjs|ts|tsx|jsx)$')
 
-if [ -n "$STAGED_CODE" ]; then
-  echo "🎨 Auto-formatting staged code files with Biome..."
-  if command -v bun >/dev/null 2>&1; then
-    bunx @biomejs/biome format --write $STAGED_CODE 2>/dev/null
-  elif command -v npx >/dev/null 2>&1; then
-    npx @biomejs/biome format --write $STAGED_CODE 2>/dev/null
-  fi
-  git add $STAGED_CODE
+if [ -n "$STAGED_LINT" ]; then
+  echo "Linting staged code files with oxlint..."
+  run_tool oxlint $STAGED_LINT || exit 1
 fi
 
 exit 0
