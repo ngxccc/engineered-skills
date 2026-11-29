@@ -1,0 +1,73 @@
+name: "Task / Chore / Maintenance"
+description: "Work item for chore, refactor, task, docs, or dependency updates"
+title: "task(<scope>): <summary>"
+labels: ["type:task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Track a planned engineering task, chore, refactoring, dependency update, or documentation work.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: "One-sentence observable behavior or state when complete (not a file inventory)."
+      placeholder: "e.g. All modules consume shared enums from core instead of redeclaring status strings."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Background, current problem, discrepancy, or rationale."
+      placeholder: "e.g. Status strings are duplicated across API and client modules."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: "List of measurable conditions required for completion."
+      value: |
+        - 
+        - 
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-goals
+      description: "Explicit non-goals to prevent scope creep."
+      placeholder: "e.g. Do not change public API route paths in this task."
+    validations:
+      required: false
+  - type: dropdown
+    id: type
+    attributes:
+      label: Work Type
+      description: "Select the Conventional Commits work type."
+      options:
+        - "type:task"
+        - "type:chore"
+        - "type:refactor"
+        - "type:docs"
+        - "type:perf"
+        - "type:test"
+        - "type:ci"
+        - "type:style"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: "Select the primary domain (tailor options to this repository)."
+      options:
+        - "area:core (domain logic, shared types, modules)"
+        - "area:api (backend routes, schemas, migrations)"
+        - "area:ui (frontend, components, design tokens)"
+        - "area:cli (CLI commands, config, tooling)"
+        - "area:ci (GitHub Actions, git hooks, scripts)"
+        - "area:docs (documentation, ADRs, glossaries, standards)"
+    validations:
+      required: true

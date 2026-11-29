@@ -8,15 +8,15 @@ It also includes automated validation scripts to audit Markdown formatting and s
 
 Invoke `/docs` when creating, updating, or auditing system documentation, or when you need structured technical proposals or automated doc validation:
 
-| The situation                                                   | The move                                                     |
-| --------------------------------------------------------------- | ------------------------------------------------------------ |
-| Code changes occurred and documentation needs updating          | `/docs update`                                               |
-| You need a fast high-level codebase summary                     | `/docs summarize`                                            |
-| You need to record or validate architectural decisions          | `/docs adr`                                                  |
-| You are proposing a major technical RFC proposal                | `/docs rfc`                                                  |
-| You are designing a feature/infrastructure system specification | `/docs design`                                               |
-| You are defining an operational sequence and WBS workflow       | `/docs workflow`                                             |
-| You want to run automated documentation validation scripts      | `bun run skills/productivity/docs/scripts/validate-docs.mjs` |
+| The situation                                                   | The move                                        |
+| --------------------------------------------------------------- | ----------------------------------------------- |
+| Code changes occurred and documentation needs updating          | `/docs update`                                  |
+| You need a fast high-level codebase summary                     | `/docs summarize`                               |
+| You need to record or validate architectural decisions          | `/docs adr`                                     |
+| You are proposing a major technical RFC proposal                | `/docs rfc`                                     |
+| You are designing a feature/infrastructure system specification | `/docs design`                                  |
+| You are defining an operational sequence and WBS workflow       | `/docs workflow`                                |
+| You want to run automated documentation validation scripts      | `bun run skills/docs/scripts/validate-docs.mjs` |
 
 ## Common questions
 
@@ -34,6 +34,6 @@ All generated documentation (ADRs, RFCs, System Design Specs, Benchmark Reports)
 
 ## It's working if
 
-- Running `bun run skills/productivity/docs/scripts/validate-docs.mjs` executes validation suites and reports PASS for valid ADRs, RFCs, and Design Docs.
+- Running `bun run skills/docs/scripts/validate-docs.mjs` executes validation suites and reports PASS for valid ADRs, RFCs, and Design Docs.
 - ADRs created match the selected Simple or Formal layout standard.
 - System Design Docs include autonumbered Mermaid sequence diagrams and structured 4-Level WBS tables.

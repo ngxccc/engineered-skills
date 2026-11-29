@@ -1,0 +1,79 @@
+name: "Bug Report"
+description: "Report a reproducible bug, crash, or unexpected behavior"
+title: "fix(<scope>): <summary>"
+labels: ["type:fix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please provide detailed steps to reproduce.
+
+        **SECURITY WARNING: NEVER paste `.env` values, database URLs, JWT secrets, API keys, or unredacted PII.**
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: "Expected correct behavior once this bug is resolved."
+      placeholder: "e.g. Request returns 409 with a clear message when stock is insufficient."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Observed buggy behavior, reproduction steps, error codes, and environment."
+      value: |
+        ### Observed Behavior
+
+        ### Steps to Reproduce
+        1. 
+        2. 
+        3. 
+
+        ### Environment & Error Codes
+        - Surface: API / UI / CLI
+        - Environment: local / staging / production
+        - Version or commit:
+        - Request ID / error code:
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: "Conditions to verify that the bug is fixed without regression."
+      value: |
+        - Root cause identified and resolved.
+        - Regression test added covering the failure path.
+        - Typecheck, lint, and tests pass.
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-goals
+      description: "Explicit non-goals for this bug fix."
+      placeholder: "e.g. Do not refactor unrelated modules in this fix."
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: "Select the affected domain."
+      options:
+        - "area:core (domain logic, shared types, modules)"
+        - "area:api (backend routes, schemas, migrations)"
+        - "area:ui (frontend, components, design tokens)"
+        - "area:cli (CLI commands, config, tooling)"
+        - "area:ci (GitHub Actions, git hooks, scripts)"
+        - "area:docs (documentation, ADRs, glossaries, standards)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Compliance & Secret Redaction Check
+      options:
+        - label: "I confirm that no secrets, credentials, or unredacted PII are included."
+          required: true
