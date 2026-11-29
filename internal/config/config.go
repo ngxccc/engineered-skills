@@ -12,8 +12,12 @@ const ConfigPath = ".engineered-config.json"
 
 // SkillDependencies maps parent skills to their required child skills.
 var SkillDependencies = map[string][]string{
-	"implement":                     {"tdd", "code-review", "git-flow"},
+	"implement":                     {"tdd", "no-comments", "code-review", "git-flow"},
+	"implement-spec":                {"tdd", "no-comments", "code-review"},
 	"code-review":                   {"blast-radius"},
+	"git-flow":                      {"unslop"},
+	"docs":                          {"unslop"},
+	"to-spec":                       {"unslop"},
 	"grill-with-docs":               {"grilling", "domain-modeling", "docs"},
 	"improve-codebase-architecture": {"codebase-design", "grilling"},
 	"wayfinder":                     {"grilling", "to-spec", "to-tickets"},

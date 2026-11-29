@@ -211,9 +211,11 @@ func TestResolveDependencies(t *testing.T) {
 	expectedMap := map[string]bool{
 		"implement":    true,
 		"tdd":          true,
+		"no-comments":  true,
 		"code-review":  true,
 		"blast-radius": true,
 		"git-flow":     true,
+		"unslop":       true,
 	}
 
 	if len(resolved) != len(expectedMap) {
