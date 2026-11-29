@@ -35,3 +35,4 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[git-flow](./git-flow/SKILL.md)** — Git branching, Conventional Commits formatting, and 3-Tier visual PR creation workflows.
 - **[security-audit](./security-audit/SKILL.md)** — Defensive, source-first security guidance and 6-phase vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons.
 - **[blast-radius](./blast-radius/SKILL.md)** — Find what a change could break beyond the diff and prove the key safety invariant by running real code.
+- **[no-comments](./no-comments/SKILL.md)** — Strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions from a diff or target path before review.

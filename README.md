@@ -129,6 +129,7 @@ Skills used daily for code work.
 - **[git-flow](./skills/engineering/git-flow/SKILL.md)** — Git branching, Conventional Commits formatting, and 3-Tier visual PR creation workflows.
 - **[security-audit](./skills/engineering/security-audit/SKILL.md)** — Defensive, source-first security guidance and 6-phase vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons.
 - **[blast-radius](./skills/engineering/blast-radius/SKILL.md)** — Find what a change could break beyond the diff and prove the key safety invariant by running real code.
+- **[no-comments](./skills/engineering/no-comments/SKILL.md)** — Strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions from a diff or target path before review.
 
 ### Productivity
 
@@ -145,3 +146,4 @@ General workflow tools, not code-specific.
 - **[grilling](./skills/productivity/grilling/SKILL.md)** — Stress-test a plan, decision, or idea relentlessly by interview until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[dashboard-ui](./skills/productivity/dashboard-ui/SKILL.md)** — In-app UI and design system for dashboards, data tables, forms, modals, and settings screens.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+- **[unslop](./skills/productivity/unslop/SKILL.md)** — Edit text, docs, specs, PR bodies, and commit messages to remove AI writing patterns using 24 concrete rules.

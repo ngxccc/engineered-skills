@@ -17,3 +17,4 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[grilling](./grilling/SKILL.md)** — Stress-test a plan, decision, or idea relentlessly by interview until every branch of the design tree is resolved.
 - **[dashboard-ui](./dashboard-ui/SKILL.md)** — In-app UI and design system for dashboards, data tables, forms, modals, and settings screens.
 - **[writing-for-agents](./writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+- **[unslop](./unslop/SKILL.md)** — Edit text, docs, specs, PR bodies, and commit messages to remove AI writing patterns using 24 concrete rules.

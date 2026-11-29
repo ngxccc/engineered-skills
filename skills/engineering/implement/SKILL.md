@@ -21,11 +21,15 @@ Work one vertical slice at a time: failing test at the public seam, minimal code
 
 Done when every acceptance criterion has a test that fails without the change.
 
-## 3. Verify
+## 3. Verify & Unslop
 
-Run typechecking and the touched test files continuously; run the full suite once before review.
+Run typechecking, linting, and the touched test files continuously; run the full suite once before review.
 
-Done when the repository's own gates pass from a clean state, including build and generated contracts where the project has them. Report a failing gate instead of routing around it.
+- **Strip comment slop:** run `/no-comments` on the changed files to remove narrative/excuse comments and unverified lint/type suppressions.
+- **App-level proof:** if the repository has a project-local `verify-<app>` skill (from `/create-verification-skill`), run it end-to-end against the affected user journey and capture surviving evidence.
+- **Blast radius:** if shared interfaces, schemas, or contracts changed, run `/blast-radius` to prove callers and invariants on real code.
+
+Done when the repository's own gates pass from a clean state, including build, generated contracts, and app verification where present. Report a failing gate instead of routing around it.
 
 ## 4. Review
 

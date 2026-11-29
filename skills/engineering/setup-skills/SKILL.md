@@ -72,6 +72,17 @@ Interview the user with terse single-line prompts for each pillar. Default: reco
 
 On approval, scaffold `docs/standards/*.md` using the corresponding high-density seed templates in `references/standards/`.
 
+**Section E — Deterministic Guardrails (Lint, Boundaries & CI).**
+
+Prose standards sit at the bottom of the trust hierarchy — agents ignore them when context fills up. Before relying on `docs/standards/`, inspect the repo's existing toolchain (`package.json`, `oxlint`/`eslint`/`biome`, `tsconfig`, `ruff`/`mypy`, `golangci-lint`, `.pre-commit-config.yaml`, `.github/workflows/`) and wire deterministic checks wherever the stack supports them:
+
+1. **Ban nuance-heavy APIs in product code** — restrict error-prone primitives (e.g., `useEffect`, raw timers like `setTimeout`, direct `process.env` reads) to dedicated core/framework modules via linter rules (`no-restricted-imports`, `no-restricted-syntax`), with error messages naming the exact wrapper/helper to use instead.
+2. **Enforce layer boundaries** — configure import-boundary rules (e.g., `eslint-plugin-boundaries`, `dependency-cruiser`, `import-linter`) so cross-layer imports (renderer ↔ main, domain ↔ infra) fail at lint/CI time.
+3. **Comment & suppression hygiene** — configure lint rules to reject bare `TODO`/`FIXME` without a ticket ID and flag unapproved inline suppressions (`eslint-disable`, `@ts-ignore`).
+4. **Pre-commit / CI gate** — if no hook or CI job runs typecheck + lint + tests, scaffold one now.
+
+Record each active check in a `Rule → Enforcer` table in `docs/standards/code-review.md` so reviewers skip what tooling already enforces.
+
 ### 3. Confirm and edit
 
 Show the user a draft of the `## Engineering Standards` block to add to `AGENTS.md` / `CLAUDE.md` and the contents of `docs/standards/*.md`. Let them edit before writing.

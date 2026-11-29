@@ -2,17 +2,17 @@
 
 ## Core Philosophy
 
-> **"Code tells you HOW, Comments tell you WHY."**  
-> Self-documenting code with expressive naming is always preferred over explanatory comments.
+> **"Delete ~99% of comments. Code and types are the source of truth."**  
+> Comments are unenforceable, rot quickly, and act as an escape hatch for AI agents to justify hacky workarounds. If code needs an inline explanation, rename symbols, extract a deep module, or encode the constraint in types/lints instead.
 
 ---
 
-## The 4-Tier Comment Taxonomy
+## The 3 Allowed Exceptions (~1%)
 
-- **Tier 1 (Public APIs & Utilities)**: TSDoc / JSDoc (`/** ... */`) specifying intent, params, returns, and invariants.
-- **Tier 2 (Technical Rationale)**: Natural English sentences explaining why non-obvious logic exists or what disaster is prevented.
-- **Tier 3 (Tracked Debt)**: `// TODO(ticket-or-context):` comments naming the issue or condition.
-- **Tier 4 (Prohibited)**: Echoing code, excusing poor naming, dead commented code, changelog tags, or non-English comments.
+- **Tier 1 (Public APIs & Contracts)**: TSDoc / JSDoc (`/** ... */`) on exported modules/helpers specifying invariants that types alone cannot express.
+- **Tier 2 (Verified Load-Bearing Constraints)**: Concise English sentence explaining a non-obvious external constraint or invariant (with proof or issue link), never an excuse for a workaround.
+- **Tier 3 (Tracked Debt)**: `// TODO(ticket-id):` comments naming an actual issue or condition.
+- **Everything else (Prohibited)**: Echoing code, narrative "what/how" comments, excusing poor naming/hacks, dead commented code, changelog tags, or non-English comments. Run `/no-comments` before review to strip these.
 
 ---
 
