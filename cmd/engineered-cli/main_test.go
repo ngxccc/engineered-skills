@@ -167,38 +167,31 @@ func TestDiscoverSkillsAndSourcePath(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpDir)
 
-	// Scaffold skills in engineering, productivity, in-progress, misc, and .claude/skills
-	os.MkdirAll(filepath.Join(tmpDir, ".claude", "skills", "ag-docs"), 0o755)
-	os.MkdirAll(filepath.Join(tmpDir, "skills", "engineering", "diagnosing-bugs"), 0o755)
-	os.MkdirAll(filepath.Join(tmpDir, "skills", "productivity", "teach"), 0o755)
-	os.MkdirAll(filepath.Join(tmpDir, "skills", "in-progress", "writing-polish"), 0o755)
-	os.MkdirAll(filepath.Join(tmpDir, "skills", "misc", "setup-pre-commit"), 0o755)
+	// Scaffold skills in flat skills/<name> layout
+	os.MkdirAll(filepath.Join(tmpDir, "skills", "diagnosing-bugs"), 0o755)
+	os.MkdirAll(filepath.Join(tmpDir, "skills", "teach"), 0o755)
+	os.MkdirAll(filepath.Join(tmpDir, "skills", "writing-polish"), 0o755)
+	os.MkdirAll(filepath.Join(tmpDir, "skills", "setup-pre-commit"), 0o755)
 
 	discovered := config.DiscoverSkills(tmpDir)
-	if len(discovered) != 5 {
-		t.Fatalf("Expected 5 discovered skills, got %d", len(discovered))
-	}
-
-	sourcePathAgDocs := config.SkillSourcePath(tmpDir, "ag-docs")
-	expectedAgDocs := filepath.Join(".claude", "skills", "ag-docs")
-	if sourcePathAgDocs != expectedAgDocs {
-		t.Errorf("Expected source path '%s', got '%s'", expectedAgDocs, sourcePathAgDocs)
+	if len(discovered) != 4 {
+		t.Fatalf("Expected 4 discovered skills, got %d", len(discovered))
 	}
 
 	sourcePathBug := config.SkillSourcePath(tmpDir, "diagnosing-bugs")
-	expectedBug := filepath.Join("skills", "engineering", "diagnosing-bugs")
+	expectedBug := filepath.Join("skills", "diagnosing-bugs")
 	if sourcePathBug != expectedBug {
 		t.Errorf("Expected source path '%s', got '%s'", expectedBug, sourcePathBug)
 	}
 
 	sourcePathInProgress := config.SkillSourcePath(tmpDir, "writing-polish")
-	expectedInProgress := filepath.Join("skills", "in-progress", "writing-polish")
+	expectedInProgress := filepath.Join("skills", "writing-polish")
 	if sourcePathInProgress != expectedInProgress {
 		t.Errorf("Expected source path '%s', got '%s'", expectedInProgress, sourcePathInProgress)
 	}
 
 	sourcePathMisc := config.SkillSourcePath(tmpDir, "setup-pre-commit")
-	expectedMisc := filepath.Join("skills", "misc", "setup-pre-commit")
+	expectedMisc := filepath.Join("skills", "setup-pre-commit")
 	if sourcePathMisc != expectedMisc {
 		t.Errorf("Expected source path '%s', got '%s'", expectedMisc, sourcePathMisc)
 	}
@@ -323,7 +316,7 @@ func TestEnableAndDisableSkills(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "engineering", "my-skill")
+	skillDir := filepath.Join(tmpKit, "skills", "my-skill")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}
@@ -385,7 +378,7 @@ func TestEnableGlobalSpecificHarness(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "productivity", "grill-me")
+	skillDir := filepath.Join(tmpKit, "skills", "grill-me")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}
@@ -506,7 +499,7 @@ func TestEnableProjectOnlyOmp(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "engineering", "my-skill")
+	skillDir := filepath.Join(tmpKit, "skills", "my-skill")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}
@@ -575,7 +568,7 @@ func TestApplySymlinkModeOnlyOmp(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "engineering", "my-skill")
+	skillDir := filepath.Join(tmpKit, "skills", "my-skill")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}
@@ -622,7 +615,7 @@ func TestApplyCopyModeOnlyOmp(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "engineering", "my-skill")
+	skillDir := filepath.Join(tmpKit, "skills", "my-skill")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}
@@ -677,7 +670,7 @@ func TestApplySymlinkModeMultiTargetDecoupled(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "engineering", "my-skill")
+	skillDir := filepath.Join(tmpKit, "skills", "my-skill")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}
@@ -735,7 +728,7 @@ func TestRunEnableProjectTargetFlag(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "engineering", "my-skill")
+	skillDir := filepath.Join(tmpKit, "skills", "my-skill")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}
@@ -775,7 +768,7 @@ func TestMigrateLegacyDirectorySymlink(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpKit)
 
-	skillDir := filepath.Join(tmpKit, "skills", "engineering", "my-skill")
+	skillDir := filepath.Join(tmpKit, "skills", "my-skill")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		t.Fatalf("Failed to create mock skill dir: %v", err)
 	}

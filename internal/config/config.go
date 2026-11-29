@@ -306,6 +306,14 @@ func SaveConfig(cfg *Config) error {
 	return SaveConfigWithScope(cfg, cfg.IsGlobal)
 }
 
+func hasFlatSkillsDir(root string) bool {
+	if root == "" {
+		return false
+	}
+	fi, err := os.Stat(filepath.Join(root, "skills"))
+	return err == nil && fi.IsDir()
+}
+
 func ResolveKitRepoPath(flagPath string, isGlobal bool) string {
 	if flagPath != "" {
 		return flagPath
@@ -314,31 +322,25 @@ func ResolveKitRepoPath(flagPath string, isGlobal bool) string {
 		return env
 	}
 	if isGlobal {
-		if cfg := LoadConfigWithScope(true); cfg != nil && cfg.KitRepoPath != "" {
-			if _, err := os.Stat(filepath.Join(cfg.KitRepoPath, "skills", "engineering")); err == nil {
-				return cfg.KitRepoPath
-			}
-		}
-	}
-	if cfg := LoadConfig(); cfg != nil && cfg.KitRepoPath != "" {
-		if _, err := os.Stat(filepath.Join(cfg.KitRepoPath, "skills", "engineering")); err == nil {
+		if cfg := LoadConfigWithScope(true); cfg != nil && hasFlatSkillsDir(cfg.KitRepoPath) {
 			return cfg.KitRepoPath
 		}
 	}
-	if pwd, err := os.Getwd(); err == nil {
-		if _, err := os.Stat(filepath.Join(pwd, "skills", "engineering")); err == nil {
-			return pwd
-		}
+	if cfg := LoadConfig(); cfg != nil && hasFlatSkillsDir(cfg.KitRepoPath) {
+		return cfg.KitRepoPath
+	}
+	if pwd, err := os.Getwd(); err == nil && hasFlatSkillsDir(pwd) {
+		return pwd
 	}
 	if exe, err := os.Executable(); err == nil {
 		parentDir := filepath.Dir(filepath.Dir(exe))
-		if _, err := os.Stat(filepath.Join(parentDir, "skills", "engineering")); err == nil {
+		if hasFlatSkillsDir(parentDir) {
 			return parentDir
 		}
 	}
 	if home, err := os.UserHomeDir(); err == nil {
 		defaultPath := filepath.Join(home, "workspace", "40-tools", "engineered-skills")
-		if _, err := os.Stat(filepath.Join(defaultPath, "skills", "engineering")); err == nil {
+		if hasFlatSkillsDir(defaultPath) {
 			return defaultPath
 		}
 	}
@@ -368,34 +370,58 @@ func GetSkillTargetPaths(isGlobal bool) SkillTargetPaths {
 	}
 }
 
+func readSkillCategory(skillMDPath string) string {
+	data, err := os.ReadFile(skillMDPath)
+	if err != nil {
+		return "General"
+	}
+	text := string(data)
+	if !strings.HasPrefix(text, "---") {
+		return "General"
+	}
+	rest := strings.TrimPrefix(text, "---")
+	end := strings.Index(rest, "\n---")
+	if end < 0 {
+		return "General"
+	}
+	for _, line := range strings.Split(rest[:end], "\n") {
+		line = strings.TrimSpace(line)
+		if strings.HasPrefix(line, "category:") {
+			val := strings.Trim(strings.TrimSpace(strings.TrimPrefix(line, "category:")), `"'`)
+			switch strings.ToLower(val) {
+			case "engineering":
+				return "Engineering"
+			case "productivity":
+				return "Productivity"
+			case "misc":
+				return "Misc"
+			default:
+				if val != "" {
+					return val
+				}
+			}
+		}
+	}
+	return "General"
+}
+
 func DiscoverSkills(kitRepoPath string) []SkillInfo {
 	var skills []SkillInfo
 	seen := make(map[string]bool)
 
-	buckets := []struct {
-		dir      string
-		category string
-	}{
-		{dir: filepath.Join(kitRepoPath, "skills", "engineering"), category: "Engineering"},
-		{dir: filepath.Join(kitRepoPath, "skills", "productivity"), category: "Productivity"},
-		{dir: filepath.Join(kitRepoPath, "skills", "in-progress"), category: "In Progress"},
-		{dir: filepath.Join(kitRepoPath, "skills", "misc"), category: "Misc"},
-		{dir: filepath.Join(kitRepoPath, ".claude", "skills"), category: "Core Harness"},
-	}
-
-	for _, bucket := range buckets {
-		if entries, err := os.ReadDir(bucket.dir); err == nil {
-			for _, e := range entries {
-				if e.IsDir() && !strings.HasPrefix(e.Name(), ".") && !seen[e.Name()] {
-					relPath, _ := filepath.Rel(kitRepoPath, filepath.Join(bucket.dir, e.Name()))
-					skills = append(skills, SkillInfo{
-						Name:       e.Name(),
-						Category:   bucket.category,
-						SourcePath: relPath,
-					})
-					seen[e.Name()] = true
-				}
+	skillsDir := filepath.Join(kitRepoPath, "skills")
+	if entries, err := os.ReadDir(skillsDir); err == nil {
+		for _, e := range entries {
+			if !e.IsDir() || strings.HasPrefix(e.Name(), ".") || seen[e.Name()] {
+				continue
 			}
+			skillMD := filepath.Join(skillsDir, e.Name(), "SKILL.md")
+			skills = append(skills, SkillInfo{
+				Name:       e.Name(),
+				Category:   readSkillCategory(skillMD),
+				SourcePath: filepath.Join("skills", e.Name()),
+			})
+			seen[e.Name()] = true
 		}
 	}
 
@@ -403,18 +429,5 @@ func DiscoverSkills(kitRepoPath string) []SkillInfo {
 }
 
 func SkillSourcePath(kitRepoPath, skillName string) string {
-	candidatePaths := []string{
-		filepath.Join("skills", "engineering", skillName),
-		filepath.Join("skills", "productivity", skillName),
-		filepath.Join("skills", "in-progress", skillName),
-		filepath.Join("skills", "misc", skillName),
-		filepath.Join(".claude", "skills", skillName),
-	}
-	for _, p := range candidatePaths {
-		full := filepath.Join(kitRepoPath, p)
-		if fi, err := os.Stat(full); err == nil && fi.IsDir() {
-			return p
-		}
-	}
-	return filepath.Join("skills", "engineering", skillName)
+	return filepath.Join("skills", skillName)
 }
