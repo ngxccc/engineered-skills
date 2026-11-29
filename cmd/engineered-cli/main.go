@@ -128,7 +128,7 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "\nPreset Profiles (--profile):")
 	fmt.Fprintln(w, "  core       ask-skills, git-flow, diagnosing-bugs, tdd")
 	fmt.Fprintln(w, "  frontend   core + dashboard-ui")
-	fmt.Fprintln(w, "  writing    writing-for-agents, writing-flashcards, writing-atomic-notes, writing-polish")
+	fmt.Fprintln(w, "  writing    writing-for-agents, writing-flashcards, writing-atomic-notes, unslop")
 	fmt.Fprintln(w, "  full       all available skills in repository")
 	fmt.Fprintln(w, "\nExamples:")
 	fmt.Fprintln(w, "  engineered-cli --global --target claude --profile core --yes  (Install core profile to Claude)")
@@ -418,7 +418,7 @@ func printStatus(kitRepoPath string, isGlobal bool, w io.Writer) {
 	fmt.Fprintln(w, tui.CyanStyle.Render("\nPreset Profiles:"))
 	fmt.Fprintln(w, "  • core:     ask-skills, git-flow, diagnosing-bugs, tdd")
 	fmt.Fprintln(w, "  • frontend: ask-skills, git-flow, diagnosing-bugs, tdd, dashboard-ui")
-	fmt.Fprintln(w, "  • writing:  writing-for-agents, writing-flashcards, writing-atomic-notes, writing-polish")
+	fmt.Fprintln(w, "  • writing:  writing-for-agents, writing-flashcards, writing-atomic-notes, unslop")
 	fmt.Fprintln(w, "  • full:     all available skills in repository")
 }
 

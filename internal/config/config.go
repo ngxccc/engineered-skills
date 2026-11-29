@@ -19,7 +19,7 @@ var SkillDependencies = map[string][]string{
 	"docs":                          {"unslop"},
 	"to-spec":                       {"unslop"},
 	"grill-with-docs":               {"grilling", "domain-modeling", "docs"},
-	"improve-codebase-architecture": {"codebase-design", "grilling"},
+	"improve-codebase-architecture": {"architect", "grilling"},
 	"wayfinder":                     {"grilling", "to-spec", "to-tickets"},
 	"grill-me":                      {"grilling"},
 	"retro":                         {"writing-for-agents"},
@@ -45,7 +45,7 @@ var Profiles = map[string][]string{
 		"writing-for-agents",
 		"writing-flashcards",
 		"writing-atomic-notes",
-		"writing-polish",
+		"unslop",
 	},
 }
 

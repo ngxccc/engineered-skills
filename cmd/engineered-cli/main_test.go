@@ -170,7 +170,7 @@ func TestDiscoverSkillsAndSourcePath(t *testing.T) {
 	// Scaffold skills in flat skills/<name> layout
 	os.MkdirAll(filepath.Join(tmpDir, "skills", "diagnosing-bugs"), 0o755)
 	os.MkdirAll(filepath.Join(tmpDir, "skills", "teach"), 0o755)
-	os.MkdirAll(filepath.Join(tmpDir, "skills", "writing-polish"), 0o755)
+	os.MkdirAll(filepath.Join(tmpDir, "skills", "writing-atomic-notes"), 0o755)
 	os.MkdirAll(filepath.Join(tmpDir, "skills", "setup-pre-commit"), 0o755)
 
 	discovered := config.DiscoverSkills(tmpDir)
@@ -184,8 +184,8 @@ func TestDiscoverSkillsAndSourcePath(t *testing.T) {
 		t.Errorf("Expected source path '%s', got '%s'", expectedBug, sourcePathBug)
 	}
 
-	sourcePathInProgress := config.SkillSourcePath(tmpDir, "writing-polish")
-	expectedInProgress := filepath.Join("skills", "writing-polish")
+	sourcePathInProgress := config.SkillSourcePath(tmpDir, "writing-atomic-notes")
+	expectedInProgress := filepath.Join("skills", "writing-atomic-notes")
 	if sourcePathInProgress != expectedInProgress {
 		t.Errorf("Expected source path '%s', got '%s'", expectedInProgress, sourcePathInProgress)
 	}
