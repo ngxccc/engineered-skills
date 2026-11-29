@@ -14,7 +14,7 @@ See [tests.md](references/tests.md) for examples and [mocking.md](references/moc
 
 ## 1. Agree on seams
 
-1. Identify the public interface (see `/codebase-design` for seam/depth vocabulary).
+1. Identify the public interface (see `/architect` for seam/depth vocabulary).
 2. List proposed seams with a one-line note on what each catches and misses.
 3. Confirm the seams with the user before writing any test.
 

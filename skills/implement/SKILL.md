@@ -21,6 +21,8 @@ Done when you can name each standard that binds this change and the rule it impo
 
 Work one vertical slice at a time: failing test at the public seam, minimal code, refactor. Test observable behavior, not internal call order.
 
+- **Idempotent operations:** make state-mutating scripts, migrations, jobs, and handlers inspect current state, apply only the delta, and recover cleanly from partial runs.
+
 Done when every acceptance criterion has a test that fails without the change.
 
 ## 3. Verify & Unslop
