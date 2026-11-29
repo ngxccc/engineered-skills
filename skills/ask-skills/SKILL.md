@@ -59,14 +59,15 @@ A starting situation that generates work, then merges onto the main flow.
 
 Not feature work, upkeep.
 
-- **`/improve-codebase-architecture`**: run whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**, from repo shape (duplicated modules, lockfile sprawl, dead config) down to individual modules; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/improve-codebase-architecture`**: run whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**, from repo shape (duplicated modules, lockfile sprawl, dead config) down to individual modules; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/architect`** (below) is the bench you design the chosen one on.
 
 ## Vocabulary underneath
 
 Two model-invoked references that run _beneath_ the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
 
 - **`/domain-modeling`**: sharpen the project's _domain_ language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill-with-docs` drives to keep `GLOSSARY.md` a clean glossary.
-- **`/codebase-design`**: the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's _shape_: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/improve-codebase-architecture` both speak it.
+- **`/architect`**: design deep modules (two candidate shapes, single state owner, clean seam, encapsulate-and-ban). `/tdd` and `/improve-codebase-architecture` both speak it.
+- **`/arena`**: spawn parallel candidates on isolated `branch` workspaces against a 3–6 point rubric, pick one winning base, graft strengths, and verify.
 
 ## Phase boundaries
 
@@ -94,7 +95,10 @@ Off the main flow entirely.
 - **`/git-flow`**: git branching, Conventional Commits, and 3-Tier PR creation workflows.
 - **`/security-audit`**: defensive, source-first security guidance and 6-phase vulnerability audit for codebases, APIs, services, CLI tools, libraries, and daemons (runs in guidance mode by default; full 6-phase audit only when explicitly requested).
 - **`/create-verification-skill`**: generate a project-local `verify-<app>` skill and user-POV feature map to prove real app behavior end-to-end.
+- **`/maintain-verification-skill`**: audit and sync an existing `verify-<app>` skill and feature map against source code and live execution.
 - **`/no-comments`**: strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions before review.
+- **`/benchmark-checklist`**: vet a performance measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before reporting or acting on it.
+- **`/typescript-best-practices`**: enforce strict TypeScript type-system and boundary discipline (discriminated unions, branded IDs, `unknown` over `any`, `never` exhaustiveness, and `tsconfig`/`oxlint` gates).
 - **`/unslop`**: edit docs, specs, PR bodies, and commit messages to remove AI writing patterns using 24 concrete rules.
 - **`/dashboard-ui`**: in-app UI and design system for dashboards, data tables, forms, modals, and settings screens with full tokens, responsive layouts, and anti-slop rules.
 

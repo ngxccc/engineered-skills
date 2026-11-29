@@ -55,7 +55,7 @@ Available Profiles:
 
 - `core`: `ask-skills`, `git-flow`, `diagnosing-bugs`, `tdd`
 - `frontend`: `core` + `dashboard-ui`
-- `writing`: `writing-for-agents`, `writing-flashcards`, `writing-atomic-notes`, `writing-polish`
+- `writing`: `writing-for-agents`, `writing-flashcards`, `writing-atomic-notes`, `unslop`
 - `full`: all available skills
 
 #### Manual Symlink Fallback
@@ -115,6 +115,9 @@ Skills used daily for code work.
 - **[implement-spec](./skills/implement-spec/SKILL.md)** — Implement an entire spec on an integration branch, running subagents across the task graph in parallel.
 - **[retro](./skills/retro/SKILL.md)** — Conduct a retrospective on a coding session, improving the agent's environment (architecture, types/lint, tests, standards) for future runs.
 - **[create-verification-skill](./skills/create-verification-skill/SKILL.md)** — Generate a project-local verification skill (`verify-<app>`) and user-POV feature map, proved end-to-end before handoff.
+- **[maintain-verification-skill](./skills/maintain-verification-skill/SKILL.md)** — Audit a project's `verify-<app>` skill and feature map against source code and live execution without editing product code.
+- **[arena](./skills/arena/SKILL.md)** — Spawn parallel candidates in isolated workspaces against an explicit rubric, cross-judge, pick one base, graft winning parts, and verify.
+- **[benchmark-checklist](./skills/benchmark-checklist/SKILL.md)** — Vet a performance measurement (limiter, tuning, limits, errors, repeatability, relevance, and work done) before reporting or acting on it.
 
 **Model-invoked**
 
@@ -123,13 +126,14 @@ Skills used daily for code work.
 - **[research](./skills/research/SKILL.md)** — Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
 - **[tdd](./skills/tdd/SKILL.md)** — Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/domain-modeling/SKILL.md)** — Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
-- **[codebase-design](./skills/codebase-design/SKILL.md)** — Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
+- **[architect](./skills/architect/SKILL.md)** — Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - **[code-review](./skills/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: Standards (does it follow the repo's coding standards, plus a Fowler smell baseline?) and Spec (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
 - **[wizard](./skills/wizard/SKILL.md)** — Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 - **[git-flow](./skills/git-flow/SKILL.md)** — Git branching, Conventional Commits formatting, and 3-Tier visual PR creation workflows.
 - **[security-audit](./skills/security-audit/SKILL.md)** — Defensive, source-first security guidance and 6-phase vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons.
 - **[blast-radius](./skills/blast-radius/SKILL.md)** — Find what a change could break beyond the diff and prove the key safety invariant by running real code.
 - **[no-comments](./skills/no-comments/SKILL.md)** — Strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions from a diff or target path before review.
+- **[typescript-best-practices](./skills/typescript-best-practices/SKILL.md)** — Enforce strict TypeScript type-system and boundary discipline (discriminated unions, branded types, `unknown` over `any`, `never` exhaustiveness, and `tsconfig`/`oxlint` gates).
 
 ### Productivity
 
