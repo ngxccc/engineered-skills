@@ -65,7 +65,7 @@ Iterate until the user approves the breakdown.
 
 ### 5. Publish the tickets to the configured tracker
 
-Publish the approved tickets in dependency order (blockers first).
+Run `/unslop` on drafted ticket bodies before publishing. Publish the approved tickets in dependency order (blockers first).
 
 1. **Fetch Repository Labels & Templates**:
    - Read `docs/standards/issue-tracker.md` (or fallback to `docs/agents/issue-tracker.md`) to resolve the repository's active label vocabulary (`status:triage`, `type:*`, `area:*`). If no standard file exists, fallback to common defaults (`type:feat`, `status:triage`).

@@ -36,6 +36,8 @@ When authoring or updating docs that contain author, decider, or owner fields (R
 
 ## Automated Validation Scripts
 
+Run `/unslop` on any drafted or updated doc before running validation.
+
 Validation suites under `skills/docs/scripts/`:
 
 - **All suites in parallel:** `bun run skills/docs/scripts/validate-docs.mjs`
