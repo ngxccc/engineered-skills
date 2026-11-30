@@ -63,7 +63,11 @@ function validateAndBuildCommit(params) {
   let header = "";
 
   if (params.message) {
-    header = params.message.split("\n")[0].trim();
+    const msgLines = params.message.split(/\r?\n/);
+    header = msgLines[0].trim();
+    if (!params.body && msgLines.length > 1) {
+      params.body = msgLines.slice(1).join("\n").trim();
+    }
   } else if (params.type && params.summary) {
     const isBreaking = params.breaking ? "!" : "";
     const scopePart = params.scope ? `(${params.scope})` : "";
@@ -106,7 +110,14 @@ function validateAndBuildCommit(params) {
   // Build full message
   const lines = [header];
   if (params.body) {
-    lines.push("", params.body.trim());
+    const trimmedBody = params.body.trim();
+    if (/^\s*[-*]\s+[^\n]*\r?\n(?:\s*\r?\n)+\s*[-*]\s+/m.test(trimmedBody)) {
+      console.error(
+        "Error: Commit body must not have blank lines between bullet items (use '- 1\\n- 2', not '- 1\\n\\n- 2').",
+      );
+      process.exit(1);
+    }
+    lines.push("", trimmedBody);
   }
 
   const footers = [];

@@ -141,6 +141,28 @@ function validateBody(body, tier) {
     errors.push("Emojis are strictly prohibited in enterprise PR body.");
   }
 
+  // Reject unedited HTML template comments or command placeholders
+  if (/<!--[\s\S]*?-->/.test(body) || /<typecheck \/ lint \/ test commands>/i.test(body)) {
+    errors.push(
+      "PR body still contains unedited template placeholders (<!-- ... --> or <typecheck / lint / test commands>). Fill them with concrete evidence.",
+    );
+  }
+
+  // Anti-slop gate (matches unslop rules)
+  const plainBody = body
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/`[^`\n]+`/g, "")
+    .replace(/"[^"\n]*"/g, "");
+  if (/\s+—\s+/.test(plainBody)) {
+    errors.push("PR body contains em-dash connector ( — ); run /unslop.");
+  }
+  const slopRe =
+    /\b(delve|tapestry|testament|vibrant|pivotal|showcase|underscore|landscape|foster|crucial|additionally|utilize|serves as|stands as|in order to|it is important to note|I hope this helps|Let me know if)\b/gi;
+  const slopHits = [...new Set([...plainBody.matchAll(slopRe)].map((m) => m[0].toLowerCase()))];
+  if (slopHits.length > 0) {
+    errors.push(`PR body contains AI slop wording (${slopHits.join(", ")}); run /unslop.`);
+  }
+
   // Check for forbidden compound headings with '&'
   const lines = body.split("\n");
   for (const line of lines) {
@@ -186,8 +208,15 @@ function validateBody(body, tier) {
       }
     }
 
-    // Check evidence section for Before and After
+    // Check evidence section for Before/After and non-empty verification content
     if (hasHeading("Evidence")) {
+      const evidenceMatch = body.match(/(?:^|\n)#{1,3}\s+Evidence\b([\s\S]*?)(?=\n#{1,3}\s+|$)/i);
+      const evidenceBlock = evidenceMatch ? evidenceMatch[0] : "";
+      if (!/`[^`\n]+`|\b(pass|passed|ok|exit 0|verified)\b/i.test(evidenceBlock)) {
+        errors.push(
+          "Section '## Evidence' must include concrete commands run or observed pass/verification results.",
+        );
+      }
       const hasBefore = /Before:/i.test(body);
       const hasAfter = /After:/i.test(body);
       if (!hasBefore || !hasAfter) {

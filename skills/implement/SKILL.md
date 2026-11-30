@@ -37,9 +37,9 @@ Done when the repository's own gates pass from a clean state, including build, g
 
 ## 4. Review
 
-Run `/code-review` along both axes: standards compliance, and completeness against the ticket or spec without scope creep.
+Run `/code-review` (spawning fresh `Standards` and `Spec` subagents) before committing.
 
-Done when every finding is fixed or recorded as a follow-up.
+Do not advance to `## 5. Commit` until you report both verdicts (`Standards` and `Spec`) and fix or record every finding.
 
 ## 5. Commit
 
