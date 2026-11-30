@@ -202,13 +202,15 @@ func TestResolveDependencies(t *testing.T) {
 	resolved := config.ResolveDependencies(selected)
 
 	expectedMap := map[string]bool{
-		"implement":    true,
-		"tdd":          true,
-		"no-comments":  true,
-		"code-review":  true,
-		"blast-radius": true,
-		"git-flow":     true,
-		"unslop":       true,
+		"implement":                              true,
+		"tdd":                                    true,
+		"no-comments":                            true,
+		"code-review":                            true,
+		"blast-radius":                           true,
+		"git-flow":                               true,
+		"unslop":                                 true,
+		"principle-build-the-lever":              true,
+		"principle-make-operations-idempotent":   true,
 	}
 
 	if len(resolved) != len(expectedMap) {
@@ -226,8 +228,8 @@ func TestResolveDependencies(t *testing.T) {
 	}
 
 	retroResolved := config.ResolveDependencies([]string{"retro"})
-	if len(retroResolved) != 2 || retroResolved[0] != "retro" || retroResolved[1] != "writing-for-agents" {
-		t.Errorf("Expected [retro writing-for-agents] for 'retro', got %v", retroResolved)
+	if len(retroResolved) != 3 || retroResolved[0] != "retro" || retroResolved[1] != "writing-for-agents" || retroResolved[2] != "principle-build-the-lever" {
+		t.Errorf("Expected [retro writing-for-agents principle-build-the-lever] for 'retro', got %v", retroResolved)
 	}
 }
 
@@ -296,6 +298,12 @@ func TestProfiles(t *testing.T) {
 	coreSkills, ok := config.GetProfileSkills("core", mockSkills)
 	if !ok || len(coreSkills) == 0 {
 		t.Fatalf("Expected core profile to exist")
+	}
+
+	for _, p := range []string{"plan", "build", "verify", "frontend", "writing"} {
+		if list, found := config.GetProfileSkills(p, mockSkills); !found || len(list) == 0 {
+			t.Fatalf("Expected %s profile to exist and be non-empty", p)
+		}
 	}
 
 	fullSkills, ok := config.GetProfileSkills("full", mockSkills)

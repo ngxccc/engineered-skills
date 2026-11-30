@@ -127,7 +127,10 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  all        All harnesses")
 	fmt.Fprintln(w, "\nPreset Profiles (--profile):")
 	fmt.Fprintln(w, "  core       ask-skills, git-flow, diagnosing-bugs, tdd")
-	fmt.Fprintln(w, "  frontend   core + dashboard-ui")
+	fmt.Fprintln(w, "  plan       grill-with-docs, architect, to-spec, to-tickets")
+	fmt.Fprintln(w, "  build      implement, architect, no-comments")
+	fmt.Fprintln(w, "  verify     create-verification-skill, maintain-verification-skill, qa-audit, benchmark-checklist")
+	fmt.Fprintln(w, "  frontend   core + dashboard-ui, typescript-best-practices")
 	fmt.Fprintln(w, "  writing    writing-for-agents, writing-flashcards, writing-atomic-notes, unslop")
 	fmt.Fprintln(w, "  full       all available skills in repository")
 	fmt.Fprintln(w, "\nExamples:")
@@ -417,7 +420,10 @@ func printStatus(kitRepoPath string, isGlobal bool, w io.Writer) {
 
 	fmt.Fprintln(w, tui.CyanStyle.Render("\nPreset Profiles:"))
 	fmt.Fprintln(w, "  • core:     ask-skills, git-flow, diagnosing-bugs, tdd")
-	fmt.Fprintln(w, "  • frontend: ask-skills, git-flow, diagnosing-bugs, tdd, dashboard-ui")
+	fmt.Fprintln(w, "  • plan:     grill-with-docs, architect, to-spec, to-tickets")
+	fmt.Fprintln(w, "  • build:    implement, architect, no-comments")
+	fmt.Fprintln(w, "  • verify:   create-verification-skill, maintain-verification-skill, qa-audit, benchmark-checklist")
+	fmt.Fprintln(w, "  • frontend: core + dashboard-ui, typescript-best-practices")
 	fmt.Fprintln(w, "  • writing:  writing-for-agents, writing-flashcards, writing-atomic-notes, unslop")
 	fmt.Fprintln(w, "  • full:     all available skills in repository")
 }
@@ -652,77 +658,55 @@ func run(args []string, stdout, stderr io.Writer) error {
 			selectedTargets = selected
 		}
 		if *skillsOpt == "" {
-			categories := []string{"Engineering", "Productivity", "In Progress", "Misc", "Core Harness"}
+			categories := []string{"Engineering", "Productivity", "Misc", "General"}
 			grouped := make(map[string][]config.SkillInfo)
 			for _, s := range discoveredSkills {
 				cat := s.Category
 				if cat == "" {
-					cat = "Engineering"
+					cat = "General"
 				}
 				grouped[cat] = append(grouped[cat], s)
 			}
 
-			topicItems := []tui.CheckboxItem{}
+			expandDefault := len(discoveredSkills) <= 15
+			var groups []tui.TreeGroup
 			for _, cat := range categories {
-				if len(grouped[cat]) > 0 {
-					topicItems = append(topicItems, tui.CheckboxItem{
-						Name:        cat,
-						Description: fmt.Sprintf("%d skills", len(grouped[cat])),
-						Selected:    true,
-					})
+				skillsInCat := grouped[cat]
+				if len(skillsInCat) == 0 {
+					continue
 				}
+				treeSkills := make([]tui.TreeSkill, len(skillsInCat))
+				for i, s := range skillsInCat {
+					isSelected := true
+					if len(existingSkillsMap) > 0 {
+						isSelected = existingSkillsMap[s.Name]
+					}
+					treeSkills[i] = tui.TreeSkill{
+						Name:        s.Name,
+						Description: s.SourcePath,
+						Selected:    isSelected,
+					}
+				}
+				groups = append(groups, tui.TreeGroup{
+					Name:     cat,
+					Expanded: expandDefault,
+					Skills:   treeSkills,
+				})
 			}
 
-			selectedTopics, quitting, err := tui.RunCheckbox("Select Skill Topics / Categories to Configure", topicItems)
+			title := "Select Skills to Copy"
+			if installMode == "symlink" {
+				title = "Select Skills to Symlink"
+			}
+
+			sel, quitting, err := tui.RunSkillTree(title, groups)
 			if err != nil {
 				return fmt.Errorf("TUI error: %w", err)
 			}
 			if quitting {
 				return nil
 			}
-
-			topicSet := make(map[string]bool)
-			for _, t := range selectedTopics {
-				topicSet[t] = true
-			}
-
-			selectedSkills = []string{}
-			for _, cat := range categories {
-				if !topicSet[cat] {
-					continue
-				}
-				skillsInCat := grouped[cat]
-				if len(skillsInCat) == 0 {
-					continue
-				}
-
-				items := make([]tui.CheckboxItem, len(skillsInCat))
-				for i, s := range skillsInCat {
-					isSelected := true
-					if len(existingSkillsMap) > 0 {
-						isSelected = existingSkillsMap[s.Name]
-					}
-					items[i] = tui.CheckboxItem{
-						Name:        s.Name,
-						Description: s.SourcePath,
-						Selected:    isSelected,
-					}
-				}
-
-				title := fmt.Sprintf("Select %s Skills to Copy", cat)
-				if installMode == "symlink" {
-					title = fmt.Sprintf("Select %s Skills to Symlink", cat)
-				}
-
-				sel, quitting, err := tui.RunCheckbox(title, items)
-				if err != nil {
-					return fmt.Errorf("TUI error: %w", err)
-				}
-				if quitting {
-					return nil
-				}
-				selectedSkills = append(selectedSkills, sel...)
-			}
+			selectedSkills = sel
 		}
 	}
 	selectedSkills = config.ResolveDependencies(selectedSkills)

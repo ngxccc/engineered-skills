@@ -12,22 +12,24 @@ const ConfigPath = ".engineered-config.json"
 
 // SkillDependencies maps parent skills to their required child skills.
 var SkillDependencies = map[string][]string{
-	"implement":                     {"tdd", "no-comments", "code-review", "git-flow"},
-	"implement-spec":                {"tdd", "no-comments", "code-review"},
-	"qa-audit":                      {"create-verification-skill", "benchmark-checklist", "unslop"},
+	"implement":                     {"tdd", "no-comments", "code-review", "git-flow", "principle-build-the-lever", "principle-make-operations-idempotent"},
+	"implement-spec":                {"tdd", "no-comments", "code-review", "principle-build-the-lever", "principle-make-operations-idempotent"},
+	"architect":                     {"principle-subtract-before-you-add", "principle-migrate-callers-then-delete-legacy-apis"},
+	"qa-audit":                      {"benchmark-checklist", "unslop"},
 	"code-review":                   {"blast-radius"},
 	"git-flow":                      {"unslop"},
 	"docs":                          {"unslop"},
 	"to-spec":                       {"unslop"},
+	"to-tickets":                    {"unslop"},
 	"grill-with-docs":               {"grilling", "domain-modeling", "docs"},
 	"improve-codebase-architecture": {"architect", "grilling"},
 	"wayfinder":                     {"grilling", "to-spec", "to-tickets"},
 	"grill-me":                      {"grilling"},
-	"retro":                         {"writing-for-agents"},
+	"retro":                         {"writing-for-agents", "principle-build-the-lever"},
 	"chief-of-staff":                {"retro", "to-spec", "to-tickets", "implement-spec"},
 }
 
-// Profiles defines preset skill bundles.
+// Profiles defines preset skill bundles partitioned by workflow phase and domain.
 var Profiles = map[string][]string{
 	"core": {
 		"ask-skills",
@@ -35,12 +37,30 @@ var Profiles = map[string][]string{
 		"diagnosing-bugs",
 		"tdd",
 	},
+	"plan": {
+		"grill-with-docs",
+		"architect",
+		"to-spec",
+		"to-tickets",
+	},
+	"build": {
+		"implement",
+		"architect",
+		"no-comments",
+	},
+	"verify": {
+		"create-verification-skill",
+		"maintain-verification-skill",
+		"qa-audit",
+		"benchmark-checklist",
+	},
 	"frontend": {
 		"ask-skills",
 		"git-flow",
 		"diagnosing-bugs",
 		"tdd",
 		"dashboard-ui",
+		"typescript-best-practices",
 	},
 	"writing": {
 		"writing-for-agents",
