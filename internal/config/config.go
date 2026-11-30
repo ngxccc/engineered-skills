@@ -14,6 +14,7 @@ const ConfigPath = ".engineered-config.json"
 var SkillDependencies = map[string][]string{
 	"implement":                     {"tdd", "no-comments", "code-review", "git-flow"},
 	"implement-spec":                {"tdd", "no-comments", "code-review"},
+	"qa-audit":                      {"create-verification-skill", "benchmark-checklist", "unslop"},
 	"code-review":                   {"blast-radius"},
 	"git-flow":                      {"unslop"},
 	"docs":                          {"unslop"},

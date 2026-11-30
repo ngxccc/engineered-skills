@@ -96,6 +96,7 @@ Off the main flow entirely.
 - **`/security-audit`**: defensive, source-first security guidance and 6-phase vulnerability audit for codebases, APIs, services, CLI tools, libraries, and daemons (runs in guidance mode by default; full 6-phase audit only when explicitly requested).
 - **`/create-verification-skill`**: generate a project-local `verify-<app>` skill and user-POV feature map to prove real app behavior end-to-end.
 - **`/maintain-verification-skill`**: audit and sync an existing `verify-<app>` skill and feature map against source code and live execution.
+- **`/qa-audit`**: spawn a fresh read-only QA subagent to run `verify-<app>` end-to-end, vet perf if requested, and draft deduplicated bug reports.
 - **`/no-comments`**: strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions before review.
 - **`/benchmark-checklist`**: vet a performance measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before reporting or acting on it.
 - **`/typescript-best-practices`**: enforce strict TypeScript type-system and boundary discipline (discriminated unions, branded IDs, `unknown` over `any`, `never` exhaustiveness, and `tsconfig`/`oxlint` gates).

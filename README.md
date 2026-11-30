@@ -116,6 +116,7 @@ Skills used daily for code work.
 - **[retro](./skills/retro/SKILL.md)** — Conduct a retrospective on a coding session, improving the agent's environment (architecture, types/lint, tests, standards) for future runs.
 - **[create-verification-skill](./skills/create-verification-skill/SKILL.md)** — Generate a project-local verification skill (`verify-<app>`) and user-POV feature map, proved end-to-end before handoff.
 - **[maintain-verification-skill](./skills/maintain-verification-skill/SKILL.md)** — Audit a project's `verify-<app>` skill and feature map against source code and live execution without editing product code.
+- **[qa-audit](./skills/qa-audit/SKILL.md)** — Spawn a fresh read-only QA subagent to run `verify-<app>` like a real user, vet perf with `/benchmark-checklist`, and draft deduplicated bug reports.
 - **[arena](./skills/arena/SKILL.md)** — Spawn parallel candidates in isolated workspaces against an explicit rubric, cross-judge, pick one base, graft winning parts, and verify.
 - **[benchmark-checklist](./skills/benchmark-checklist/SKILL.md)** — Vet a performance measurement (limiter, tuning, limits, errors, repeatability, relevance, and work done) before reporting or acting on it.
 
