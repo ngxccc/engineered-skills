@@ -1,3 +1,4 @@
 node_modules
 .engineered-config.json
 bin/engineered-cli
+.agents/
