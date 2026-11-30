@@ -11,6 +11,13 @@ const requiredDocsHeadings = [
   "## Common questions",
   "## It's working if",
 ];
+const slopPattern =
+  /\b(delve|tapestry|testament|vibrant|pivotal|showcase|underscore|landscape|foster|crucial|additionally|utilize|serves as|stands as|in order to|it is important to note|I hope this helps|Let me know if)\b/gi;
+
+function findSlopHits(markdown) {
+  const unquoted = stripCode(markdown).replace(/"[^"\n]*"/g, "");
+  return [...new Set([...unquoted.matchAll(slopPattern)].map((m) => m[0].toLowerCase()))];
+}
 
 function* skillFiles(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -104,6 +111,13 @@ for (const file of skillFiles(join(root, "skills"))) {
     errors.push(`${rel}: contains em-dash connector ( — ); use comma, colon, or period`);
   }
 
+  if (dirName !== "unslop") {
+    const slopHits = findSlopHits(body);
+    if (slopHits.length > 0) {
+      errors.push(`${rel}: contains AI slop wording (${slopHits.join(", ")}); run /unslop`);
+    }
+  }
+
   const linkRe = /\[[^\]]+\]\(([^)#\s]+)(?:#[^)]*)?\)/g;
   for (const m of plainBody.matchAll(linkRe)) {
     const target = m[1];
@@ -138,6 +152,12 @@ for (const file of skillFiles(join(root, "skills"))) {
         if (!docsText.includes(h2)) {
           errors.push(`docs/${data.category}/${dirName}.md: missing required section "${h2}"`);
         }
+      }
+      const docsSlop = findSlopHits(docsText);
+      if (docsSlop.length > 0) {
+        errors.push(
+          `docs/${data.category}/${dirName}.md: contains AI slop wording (${docsSlop.join(", ")}); run /unslop`,
+        );
       }
     }
   } else if (data?.status === "beta" || data?.status === "deprecated") {
