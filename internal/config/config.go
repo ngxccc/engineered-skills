@@ -70,6 +70,70 @@ var Profiles = map[string][]string{
 	},
 }
 
+// SkillTreeGroupOrder defines the display order of workflow groups in the interactive skill tree.
+var SkillTreeGroupOrder = []string{
+	"Core",
+	"Plan",
+	"Build",
+	"Verify",
+	"Principles",
+	"Frontend",
+	"Writing",
+	"Other",
+}
+
+var skillGroupMap = map[string]string{
+	"ask-skills":                    "Core",
+	"git-flow":                      "Core",
+	"diagnosing-bugs":               "Core",
+	"tdd":                           "Core",
+	"research":                      "Core",
+	"wayfinder":                     "Core",
+	"triage":                        "Core",
+	"chief-of-staff":                "Core",
+	"software-factory":              "Core",
+	"grill-with-docs":               "Plan",
+	"grill-me":                      "Plan",
+	"grilling":                      "Plan",
+	"domain-modeling":               "Plan",
+	"architect":                     "Plan",
+	"improve-codebase-architecture": "Plan",
+	"to-spec":                       "Plan",
+	"to-tickets":                    "Plan",
+	"docs":                          "Plan",
+	"implement":                     "Build",
+	"implement-spec":                "Build",
+	"no-comments":                   "Build",
+	"prototype":                     "Build",
+	"setup-skills":                  "Build",
+	"setup-ts-deep-modules":         "Build",
+	"create-verification-skill":     "Verify",
+	"maintain-verification-skill":   "Verify",
+	"qa-audit":                      "Verify",
+	"benchmark-checklist":           "Verify",
+	"code-review":                   "Verify",
+	"blast-radius":                  "Verify",
+	"security-audit":                "Verify",
+	"arena":                         "Verify",
+	"dashboard-ui":                  "Frontend",
+	"typescript-best-practices":     "Frontend",
+	"writing-for-agents":            "Writing",
+	"writing-flashcards":            "Writing",
+	"writing-atomic-notes":          "Writing",
+	"unslop":                        "Writing",
+}
+
+// SkillTreeGroup returns the workflow group name for a skill in the interactive tree.
+func SkillTreeGroup(skillName string) string {
+	if strings.HasPrefix(skillName, "principle-") {
+		return "Principles"
+	}
+	if g, ok := skillGroupMap[skillName]; ok {
+		return g
+	}
+	return "Other"
+}
+
 // GetProfileSkills retrieves skills for a given profile name.
 func GetProfileSkills(profileName string, allSkills []SkillInfo) ([]string, bool) {
 	name := strings.ToLower(strings.TrimSpace(profileName))

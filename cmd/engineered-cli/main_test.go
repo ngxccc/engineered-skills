@@ -100,21 +100,18 @@ func TestModeSelectModelKeyHandling(t *testing.T) {
 		Hints:   []string{"hint 1", "hint 2"},
 	}
 
-	// Press 'j' or down arrow -> cursor = 1
 	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'j'}})
 	m = updated.(tui.ModeSelectModel)
 	if m.Cursor != 1 {
 		t.Errorf("Expected cursor 1 after 'j', got %d", m.Cursor)
 	}
 
-	// Press 'k' or up arrow -> cursor = 0
 	updated, _ = m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'k'}})
 	m = updated.(tui.ModeSelectModel)
 	if m.Cursor != 0 {
 		t.Errorf("Expected cursor 0 after 'k', got %d", m.Cursor)
 	}
 
-	// Press enter -> selected = Copy Mode (Default)
 	updated, _ = m.Update(tea.KeyMsg{Type: tea.KeyEnter})
 	m = updated.(tui.ModeSelectModel)
 	if m.Selected != "Copy Mode (Default)" {
@@ -131,28 +128,24 @@ func TestCheckboxModelKeyHandling(t *testing.T) {
 		},
 	}
 
-	// Press 'j' -> move to index 1
 	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'j'}})
 	m = updated.(tui.CheckboxModel)
 	if m.Cursor != 1 {
 		t.Errorf("Expected cursor 1, got %d", m.Cursor)
 	}
 
-	// Press space -> toggle item2 selected to false
 	updated, _ = m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{' '}})
 	m = updated.(tui.CheckboxModel)
 	if m.Items[1].Selected {
 		t.Errorf("Expected item 1 selected false after space toggle")
 	}
 
-	// Press 'a' -> toggle all (since not all selected, select all)
 	updated, _ = m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'a'}})
 	m = updated.(tui.CheckboxModel)
 	if !m.Items[0].Selected || !m.Items[1].Selected {
 		t.Errorf("Expected all items selected after 'a'")
 	}
 
-	// Press Enter -> confirm
 	updated, _ = m.Update(tea.KeyMsg{Type: tea.KeyEnter})
 	m = updated.(tui.CheckboxModel)
 	if !m.Confirmed {
@@ -167,7 +160,6 @@ func TestDiscoverSkillsAndSourcePath(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpDir)
 
-	// Scaffold skills in flat skills/<name> layout
 	os.MkdirAll(filepath.Join(tmpDir, "skills", "diagnosing-bugs"), 0o755)
 	os.MkdirAll(filepath.Join(tmpDir, "skills", "teach"), 0o755)
 	os.MkdirAll(filepath.Join(tmpDir, "skills", "writing-atomic-notes"), 0o755)
@@ -202,15 +194,15 @@ func TestResolveDependencies(t *testing.T) {
 	resolved := config.ResolveDependencies(selected)
 
 	expectedMap := map[string]bool{
-		"implement":                              true,
-		"tdd":                                    true,
-		"no-comments":                            true,
-		"code-review":                            true,
-		"blast-radius":                           true,
-		"git-flow":                               true,
-		"unslop":                                 true,
-		"principle-build-the-lever":              true,
-		"principle-make-operations-idempotent":   true,
+		"implement":                            true,
+		"tdd":                                  true,
+		"no-comments":                          true,
+		"code-review":                          true,
+		"blast-radius":                         true,
+		"git-flow":                             true,
+		"unslop":                               true,
+		"principle-build-the-lever":            true,
+		"principle-make-operations-idempotent": true,
 	}
 
 	if len(resolved) != len(expectedMap) {
@@ -340,7 +332,6 @@ func TestEnableAndDisableSkills(t *testing.T) {
 	os.Chdir(tmpProject)
 	defer os.Chdir(origWd)
 
-	// Test Enable
 	enabled, err := installer.EnableSkills(tmpKit, []string{"my-skill"}, false, nil)
 	if err != nil {
 		t.Fatalf("EnableSkills failed: %v", err)
@@ -360,7 +351,6 @@ func TestEnableAndDisableSkills(t *testing.T) {
 		t.Fatalf("Expected config with my-skill, got %v", cfg)
 	}
 
-	// Test Disable
 	disabled, err := installer.DisableSkills([]string{"my-skill"}, false, nil)
 	if err != nil {
 		t.Fatalf("DisableSkills failed: %v", err)
@@ -400,13 +390,11 @@ func TestEnableGlobalSpecificHarness(t *testing.T) {
 
 	t.Setenv("HOME", tmpHome)
 
-	// Test enabling with no target specified in global mode should fail
 	_, err = installer.EnableSkills(tmpKit, []string{"grill-me"}, true, nil)
 	if err == nil {
 		t.Fatalf("Expected error when enabling global without target harness, got nil")
 	}
 
-	// Test enabling specifically for omp
 	enabled, err := installer.EnableSkills(tmpKit, []string{"grill-me"}, true, []string{"omp"})
 	if err != nil {
 		t.Fatalf("EnableSkills global omp failed: %v", err)
@@ -415,19 +403,16 @@ func TestEnableGlobalSpecificHarness(t *testing.T) {
 		t.Fatalf("Expected enabled skills, got 0")
 	}
 
-	// Check omp skills dir has symlink
 	ompPath := filepath.Join(tmpHome, ".omp", "agent", "skills", "grill-me")
 	if fi, err := os.Lstat(ompPath); err != nil || fi.Mode()&os.ModeSymlink == 0 {
 		t.Fatalf("Expected symlink at %s, got err=%v", ompPath, err)
 	}
 
-	// Check claude skills dir does NOT have symlink
 	claudePath := filepath.Join(tmpHome, ".claude", "skills", "grill-me")
 	if _, err := os.Lstat(claudePath); !os.IsNotExist(err) {
 		t.Fatalf("Expected NO symlink at %s, but file exists", claudePath)
 	}
 
-	// Disable from omp
 	disabled, err := installer.DisableSkills([]string{"grill-me"}, true, []string{"omp"})
 	if err != nil {
 		t.Fatalf("DisableSkills failed: %v", err)
@@ -523,7 +508,6 @@ func TestEnableProjectOnlyOmp(t *testing.T) {
 	os.Chdir(tmpProject)
 	defer os.Chdir(origWd)
 
-	// Enable only for omp
 	enabled, err := installer.EnableSkills(tmpKit, []string{"my-skill"}, false, []string{"omp"})
 	if err != nil {
 		t.Fatalf("EnableSkills failed: %v", err)
@@ -532,14 +516,12 @@ func TestEnableProjectOnlyOmp(t *testing.T) {
 		t.Fatalf("Unexpected enabled list: %v", enabled)
 	}
 
-	// .omp/skills/my-skill must exist and be a symlink
 	ompPath := filepath.Join(".omp", "skills", "my-skill")
 	fi, err := os.Lstat(ompPath)
 	if err != nil || fi.Mode()&os.ModeSymlink == 0 {
 		t.Fatalf("Expected symlink at %s, got err=%v", ompPath, err)
 	}
 
-	// .claude and .agents must NOT exist
 	if _, err := os.Lstat(".claude"); !os.IsNotExist(err) {
 		t.Fatalf("Expected .claude to NOT exist, but found it!")
 	}
@@ -547,13 +529,11 @@ func TestEnableProjectOnlyOmp(t *testing.T) {
 		t.Fatalf("Expected .agents to NOT exist, but found it!")
 	}
 
-	// Config check
 	cfg := config.LoadConfig()
 	if cfg == nil || len(cfg.Targets) != 1 || cfg.Targets[0] != ".omp" {
 		t.Fatalf("Expected config with target .omp, got %v", cfg)
 	}
 
-	// Disable
 	disabled, err := installer.DisableSkills([]string{"my-skill"}, false, []string{"omp"})
 	if err != nil {
 		t.Fatalf("DisableSkills failed: %v", err)
@@ -710,7 +690,6 @@ func TestApplySymlinkModeMultiTargetDecoupled(t *testing.T) {
 	claudePath := filepath.Join(".claude", "skills", "my-skill")
 	ompPath := filepath.Join(".omp", "skills", "my-skill")
 
-	// Both must be symlinks pointing to kit repo
 	if fi, err := os.Lstat(claudePath); err != nil || fi.Mode()&os.ModeSymlink == 0 {
 		t.Fatalf("Expected symlink at %s", claudePath)
 	}
@@ -718,7 +697,6 @@ func TestApplySymlinkModeMultiTargetDecoupled(t *testing.T) {
 		t.Fatalf("Expected symlink at %s", ompPath)
 	}
 
-	// Deleting .claude must NOT break .omp
 	if err := os.RemoveAll(".claude"); err != nil {
 		t.Fatalf("Failed to remove .claude: %v", err)
 	}
@@ -792,11 +770,9 @@ func TestMigrateLegacyDirectorySymlink(t *testing.T) {
 	os.Chdir(tmpProject)
 	defer os.Chdir(origWd)
 
-	// Simulate legacy project state: .omp/skills was a symlink to non-existent or existing .claude/skills
 	_ = os.MkdirAll(".omp", 0o755)
 	_ = os.Symlink(filepath.Join(".claude", "skills"), filepath.Join(".omp", "skills"))
 
-	// Verify it's initially a symlink
 	fi, err := os.Lstat(filepath.Join(".omp", "skills"))
 	if err != nil || fi.Mode()&os.ModeSymlink == 0 {
 		t.Fatalf("Expected legacy .omp/skills to be a symlink")
@@ -815,7 +791,6 @@ func TestMigrateLegacyDirectorySymlink(t *testing.T) {
 
 	installer.ApplySymlinkMode(cfg)
 
-	// .omp/skills must now be a real directory, NOT a symlink
 	fiAfter, err := os.Lstat(filepath.Join(".omp", "skills"))
 	if err != nil {
 		t.Fatalf("Expected .omp/skills to exist after ApplySymlinkMode: %v", err)
@@ -824,7 +799,6 @@ func TestMigrateLegacyDirectorySymlink(t *testing.T) {
 		t.Fatalf("Expected legacy symlink .omp/skills to be replaced by a real directory")
 	}
 
-	// Skill inside .omp/skills must be a symlink to kit repo
 	skillSymlink := filepath.Join(".omp", "skills", "my-skill")
 	skillFi, err := os.Lstat(skillSymlink)
 	if err != nil || skillFi.Mode()&os.ModeSymlink == 0 {
