@@ -54,7 +54,10 @@ engineered-cli
 Available Profiles:
 
 - `core`: `ask-skills`, `git-flow`, `diagnosing-bugs`, `tdd`
-- `frontend`: `core` + `dashboard-ui`
+- `plan`: `grill-with-docs`, `architect`, `to-spec`, `to-tickets`
+- `build`: `implement`, `architect`, `no-comments`
+- `verify`: `create-verification-skill`, `maintain-verification-skill`, `qa-audit`, `benchmark-checklist`
+- `frontend`: `core` + `dashboard-ui`, `typescript-best-practices`
 - `writing`: `writing-for-agents`, `writing-flashcards`, `writing-atomic-notes`, `unslop`
 - `full`: all available skills
 
@@ -117,6 +120,10 @@ Skills used daily for code work.
 - **[create-verification-skill](./skills/create-verification-skill/SKILL.md)** — Generate a project-local verification skill (`verify-<app>`) and user-POV feature map, proved end-to-end before handoff.
 - **[maintain-verification-skill](./skills/maintain-verification-skill/SKILL.md)** — Audit a project's `verify-<app>` skill and feature map against source code and live execution without editing product code.
 - **[qa-audit](./skills/qa-audit/SKILL.md)** — Spawn a fresh read-only QA subagent to run `verify-<app>` like a real user, vet perf with `/benchmark-checklist`, and draft deduplicated bug reports.
+- **[principle-build-the-lever](./skills/principle-build-the-lever/SKILL.md)** — Do the first unit by hand, then build the smallest deterministic script or codemod for repeated work.
+- **[principle-make-operations-idempotent](./skills/principle-make-operations-idempotent/SKILL.md)** — Make state-mutating operations safe to rerun and recover cleanly from partial runs.
+- **[principle-migrate-callers-then-delete-legacy-apis](./skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md)** — Migrate all internal callers and delete legacy APIs in the same wave instead of keeping compatibility shims.
+- **[principle-subtract-before-you-add](./skills/principle-subtract-before-you-add/SKILL.md)** — Delete dead paths and simplify existing layers before introducing new abstractions.
 - **[arena](./skills/arena/SKILL.md)** — Spawn parallel candidates in isolated workspaces against an explicit rubric, cross-judge, pick one base, graft winning parts, and verify.
 - **[benchmark-checklist](./skills/benchmark-checklist/SKILL.md)** — Vet a performance measurement (limiter, tuning, limits, errors, repeatability, relevance, and work done) before reporting or acting on it.
 

@@ -16,7 +16,7 @@ Inspect the relevant files and trace every system, caller, and invariant the cha
 
 ## 2. Sketch
 
-Subtract before you add: delete dead code, collapse redundant layers, or simplify existing abstractions before bolting on new ones.
+Read [../principle-subtract-before-you-add/SKILL.md](../principle-subtract-before-you-add/SKILL.md) before sketching.
 
 Draft **two distinct shapes** focusing on types, signatures, module boundaries, and seams (see [DEEPENING.md](references/DEEPENING.md) for dependency classification).
 
@@ -33,9 +33,7 @@ Pick the shape where:
 
 ## 4. Implement
 
-Fill in the code against the agreed sketch while keeping module boundaries and invariants intact.
-
-- **Migrate callers, then delete legacy APIs:** when replacing an internal API (and no external consumer requires backward compatibility), inventory callers, migrate them to the new contract, update tests to the new contract, and delete the old API and legacy-only tests in the same wave instead of keeping compatibility adapters.
+Fill in the code against the agreed sketch while keeping module boundaries and invariants intact. Read [../principle-migrate-callers-then-delete-legacy-apis/SKILL.md](../principle-migrate-callers-then-delete-legacy-apis/SKILL.md) when replacing internal APIs.
 
 ## 5. Scrap and redesign
 
