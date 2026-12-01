@@ -105,7 +105,7 @@ var skillGroupMap = map[string]string{
 	"implement-spec":                "Build",
 	"no-comments":                   "Build",
 	"prototype":                     "Build",
-	"setup-skills":                  "Build",
+	"setup-repo":                  "Build",
 	"setup-ts-deep-modules":         "Build",
 	"create-verification-skill":     "Verify",
 	"maintain-verification-skill":   "Verify",

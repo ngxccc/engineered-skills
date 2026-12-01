@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Repo"
+  short_description: "Configure repo trackers, standards, and guardrails"
+policy:
+  allow_implicit_invocation: false

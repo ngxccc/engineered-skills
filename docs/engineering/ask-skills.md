@@ -20,7 +20,7 @@ You invoke this by typing `/ask-skills` — the agent won't reach for it on its 
 
 The router names skills; it does not install them. Everything it points at has to be installed for the recommendation to be actionable, and it only knows the promoted skills in this repo.
 
-The tracker-dependent routes — triage, `to-spec`, `to-tickets`, `implement` — assume [setup-skills](https://aihero.dev/skills-setup-skills) has already configured an issue tracker in the repo. The router will happily recommend them before that has happened.
+The tracker-dependent routes — triage, `to-spec`, `to-tickets`, `implement` — assume [setup-repo](https://aihero.dev/skills-setup-repo) has already configured an issue tracker in the repo. The router will happily recommend them before that has happened.
 
 ## Flows, not skills
 

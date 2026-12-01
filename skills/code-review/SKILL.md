@@ -15,7 +15,7 @@ Two-axis, risk-layered review of the diff between `HEAD` and a fixed point the u
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, followed by a targeted spot-check on any generated contracts. Start every sub-agent with a fresh context window.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-skills`.
+The issue tracker should have been provided to you. If not, tell the user to run `/setup-repo`.
 
 ## Process
 

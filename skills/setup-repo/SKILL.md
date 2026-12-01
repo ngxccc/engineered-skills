@@ -1,6 +1,6 @@
 ---
-trigger_keywords: setup-skills, project-init, issue-tracker-config, domain-setup
-name: setup-skills
+trigger_keywords: setup-repo, project-init, issue-tracker-config, domain-setup
+name: setup-repo
 description: Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, domain doc layout, and interactive 7-pillar Engineering Standards (docs/standards/). Run once before first use of the other engineering skills.
 disable-model-invocation: true
 category: engineering
