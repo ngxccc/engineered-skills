@@ -147,12 +147,14 @@ for (const file of files) {
     }
   }
 
-  // 5. Positive Check: Mandatory Mermaid Sequence Diagram
-  const hasSequence = /```mermaid\s*\r?\n\s*sequenceDiagram/m.test(content);
-  if (!hasSequence) {
+  // 5. Positive Check: Mandatory Behavioral Mermaid Diagram
+  const hasBehavioralDiagram = /```mermaid\s*\r?\n\s*(?:sequenceDiagram|stateDiagram-v2)/m.test(
+    content,
+  );
+  if (!hasBehavioralDiagram) {
     logError(
       file,
-      "Design Spec MUST contain an autonumbered Mermaid sequence diagram (```mermaid\\nsequenceDiagram).",
+      "Design Spec MUST contain a Mermaid sequenceDiagram (autonumbered) or stateDiagram-v2.",
     );
   }
 

@@ -7,8 +7,8 @@ Location: `docs/design/<kebab-case-description>.md`
 Must contain YAML frontmatter (`docType: feature-workflow | infrastructure-workflow`), Level 1 Title (`# Title`), and section headings matching:
 
 - `## Overview & Context` (Executive summary, Goals, Non-Goals)
-- `## Architecture` (C4 Container Diagram / Mermaid block diagram)
-- `## Operational Flow` (Autonumbered Mermaid sequence diagram, State transitions)
+- `## Architecture` (Component boundaries and dependency direction in prose or a table; skip decorative `flowchart` or `graph TD` diagrams that only restate a list or directory tree)
+- `## Operational Flow` (Autonumbered `sequenceDiagram` for multi-actor or async flows, and `stateDiagram-v2` for stateful lifecycles)
 - `## Security & Reliability` (RBAC, Fail-open degradation, Rate limiting, Circuit breakers)
 - `## Domain Invariant Taxonomy` (Formal `INV-N` matrix and verification test mapping)
 

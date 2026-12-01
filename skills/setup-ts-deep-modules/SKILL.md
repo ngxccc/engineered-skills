@@ -1,6 +1,6 @@
 ---
 name: setup-ts-deep-modules
-description: Wire dependency-cruiser into a TypeScript repo so each package is a deep module — implementation hidden in subfolders, reachable only through its entry-point files. User-invoked.
+description: Enforce deep-module boundaries in a TypeScript repo by inspecting the codebase, evaluating current boundary-checking options, and proving entry-point rules bite. User-invoked.
 disable-model-invocation: true
 category: engineering
 status: beta
@@ -8,9 +8,9 @@ status: beta
 
 # Setup TS Deep Modules
 
-Make every package in this repo a **deep module**: a lot of behaviour behind a small interface. A package's public surface is its **entry points**, the files at the package root, and everything in its subfolders is hidden. This skill installs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) and the rules that make the entry points the only way in, then proves the rules bite.
+Make every package in this repo a **deep module**: a lot of behaviour behind a small interface. A package's public surface is its **entry points**, the files at the package root, and everything in its subfolders is hidden. This skill inspects the repo, researches and proposes the best boundary-enforcement mechanism for the current stack, wires the rules in, and proves they fail on a deep import.
 
-For the vocabulary (deep module, interface, seam, depth), run the `/architect` skill, use its language throughout.
+For the vocabulary (deep module, interface, seam, depth), run the `/architect` skill and use its language throughout.
 
 ## The shape this enforces
 
@@ -23,82 +23,78 @@ src/packages/
     tests/          ← co-located tests + fixtures (a subfolder, so private).
 ```
 
-The public surface is the package's **root files**, not one designated `index.ts`. By convention implementation lives in `lib/` and tests in `tests/`, giving every package the same two-folder shape. The rule itself is general, though: _anything_ in _any_ subfolder is private, so you never extend the config to add a folder.
+The public surface is the package's **root files**, not one designated `index.ts`. By convention implementation lives in `lib/` and tests in `tests/`, giving every package the same two-folder shape. The rule itself is general: _anything_ in _any_ subfolder is private, so adding a subfolder should not require extending the boundary config.
 
 Four rules, all `error`:
 
-1. **Entry-point boundary**, code outside a package (app code or another package) may import only that package's entry points (its root files), never anything in its subfolders.
-2. **Intra-package freedom**, a package's own files import each other freely.
-3. **Tests through the entry points**, files under `<pkg>/tests/` may import any package's entry points and their own `tests/` fixtures, but never any package's subfolder internals (not even their own). Integration tests across packages are fine; deep imports are not.
-4. **No cycles**, no dependency cycles.
+1. **Entry-point boundary**: code outside a package (app code or another package) may import only that package's entry points (its root files), never anything in its subfolders.
+2. **Intra-package freedom**: a package's own files import each other freely.
+3. **Tests through the entry points**: files under `<pkg>/tests/` may import any package's entry points and their own `tests/` fixtures, but never any package's subfolder internals (not even their own). Integration tests across packages are fine; deep imports are not.
+4. **No cycles**: no dependency cycles across packages.
 
-**Entry points, not a barrel.** Because the public surface is _every_ root file, a package can expose several small entry points (`index.ts`, `client.ts`, `server.ts`) instead of funnelling everything through one giant `index.ts`. Barrel files that re-export a whole subtree are discouraged, keep entry points small and hide implementation in subfolders.
+**Entry points, not a barrel.** Because the public surface is _every_ root file, a package can expose several small entry points (`index.ts`, `client.ts`, `server.ts`) instead of funnelling everything through one giant `index.ts`. Barrel files that re-export a whole subtree are discouraged; keep entry points small and hide implementation in subfolders.
 
-Layering (which packages may depend on which) is a _different_ concern and is left as a commented stub in the config for this repo to fill in.
+Layering (which packages may depend on which) is a _different_ concern and is left as an empty/commented stub in the repo's config to fill in as needed.
 
 ## Steps
 
-### 1. Detect the environment
+### 1. Inspect the codebase and stack
 
-- **Package manager**: `pnpm-lock.yaml` → pnpm, `yarn.lock` → yarn, `bun.lockb` → bun, else npm. Use it for every command below (`pnpm`/`yarn`/`npm run`/`bunx`).
-- **Packages root**: if `src/` exists use `src/packages`, else `packages`. Confirm the choice with the user if the repo already has a different obvious convention.
-- **Existing config**: check for a `.dependency-cruiser.*` file. If one exists, do **not** overwrite it: merge the four rules and the options in, and tell the user what you added.
+Read the repo before proposing any tool:
 
-**Done when:** package manager, packages root, and existing-config status are all known.
+- **Package manager & workspace layout**: detect lockfile (`pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `package-lock.json`), monorepo vs single-package layout, and `<packages-root>` (`src/packages`, `packages`, or existing convention).
+- **Existing toolchain**: inspect `package.json`, `tsconfig.json`, linter/formatter configs, and monorepo configs to see what already runs in CI.
+- **Existing boundary rules**: check whether workspace `exports`, compiler project references, or an existing linter/graph tool already enforces module boundaries. If one exists, plan to extend it instead of adding a second tool.
 
-### 2. Install dependency-cruiser
+**Done when:** package manager, repo layout, packages root, and existing boundary tooling are known.
 
-Install `dependency-cruiser` as a devDependency with the detected package manager.
+### 2. Evaluate and choose the enforcement mechanism
 
-**Done when:** `dependency-cruiser` is in `devDependencies`.
+Do **not** hardcode or blindly install a preset package.
 
-### 3. Write the config
+1. Check first if the repo's **native compiler/workspace capabilities** (such as workspace `package.json` `exports` + TypeScript project references) or an **already-installed tool** can enforce all four rules without extra dependencies.
+2. If an external checker is needed, **search the web** for currently maintained TypeScript module-boundary / dependency-graph tools compatible with the detected stack, checking maintenance status, speed, and support for depth-based entry-point rules + test-boundary rules.
+3. Present 2–3 concrete options to the user with trade-offs (native exports vs graph linter vs linter plugin) and a clear recommendation, then wait for confirmation before installing.
 
-Copy [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) to the repo root as `.dependency-cruiser.cjs`. Set `PACKAGES_ROOT` to the root detected in step 1. The rules are path-depth based and extension-agnostic, so nothing else needs adapting.
+**Done when:** the user approves the enforcement mechanism for this repo.
 
-**Done when:** `.dependency-cruiser.cjs` exists with the correct `PACKAGES_ROOT`, and the four forbidden rules are present.
+### 3. Install and configure the chosen mechanism
+
+Install any required devDependency using the detected package manager and configure the four rules (`entry-point boundary`, `intra-package freedom`, `tests through entry points`, `no cycles`) for `<packages-root>`. If a config file already exists, merge the rules in without overwriting existing settings, and report what changed.
+
+**Done when:** the boundary rules are configured for `<packages-root>` and all four rules are active at error severity.
 
 ### 4. Wire it into the checks
 
-- Add a `lint:boundaries` script: `depcruise <packages-root>` (or `depcruise src`).
-- Fold it into the repo's umbrella check command, the one that already runs typecheck (e.g. a `check` / `ci` / `validate` script). Do **not** touch `tsconfig` or add path aliases.
-- If there is no umbrella script, add `lint:boundaries` and tell the user to include it in CI.
+- Add a `lint:boundaries` (or equivalent) script in `package.json` if the chosen mechanism needs a CLI command.
+- Fold it into the repo's umbrella check command that already runs typecheck (e.g. `check`, `ci`, or `validate`). Do **not** loosen `tsconfig` or add bypass path aliases.
+- If no umbrella script exists, add the boundary check script and tell the user to add it to CI.
 
-**Done when:** `lint:boundaries` exists and runs as part of the same command as typecheck.
+**Done when:** the boundary check runs as part of the same check command as typecheck.
 
-### 5. Scaffold the example package
+### 5. Prove the rules bite
 
-Create a committed `<packages-root>/example/` as a copy-me template:
+This is the completion criterion for the whole skill; a config that doesn't fail on a violation is worthless.
 
-- `index.ts`: an entry point. Export one function that delegates to an internal file (so the package is visibly _deep_, not a pass-through).
-- `lib/impl.ts`: an internal file in a **subfolder**, imported by `index.ts`, not reachable from outside.
-- `tests/example.test.ts`: imports **only** `../index` (an entry point), and asserts against the public function.
+- If `<packages-root>` already contains real packages, verify directly against an existing package (temporarily add a deep import into a package's subfolder from outside or from its tests, observe the failure, then revert).
+- Only if `<packages-root>` has no packages yet, create a temporary `<packages-root>/example/` (`index.ts` delegating to `lib/impl.ts`, plus `tests/example.test.ts` importing `../index`), prove the check passes, temporarily add a deep import to `../lib/impl` and prove it fails, then delete `<packages-root>/example/` unless the user explicitly asks to keep a starter template.
 
-Tell the user this is a starter template to copy or delete.
+1. Run the boundary check. It must **pass** (or report only pre-existing violations you explicitly list).
+2. Temporarily introduce one deep-import violation. Run the boundary check again; it must **fail** on the boundary rule.
+3. Revert the temporary change (and delete any temporary `example/` directory). Run once more; it must return to the clean baseline.
 
-**Done when:** the example package exists, exposes its behaviour through a root entry point, and hides `impl` in a subfolder.
+**Done when:** you have observed a pass, then a fail on the deep import, then a clean revert, with no temporary `example/` boilerplate left behind.
 
-### 6. Prove the rules bite
+### 6. Document the convention
 
-This is the completion criterion for the whole skill, a config that doesn't fail on a violation is worthless.
+Write a `README.md` **in the packages folder** (`<packages-root>/README.md`), next to the packages it governs, covering: the `<packages-root>/<name>/` layout (entry points at the root, `lib/` for implementation, `tests/` for tests), "import only through a package's entry points (its root files)", and how to run the boundary check. **Discourage barrel files** explicitly; expose several small entry points instead of re-exporting a whole subtree through one index. Keep it to the copy-me snippet plus the four rules in one paragraph each.
 
-1. Run `lint:boundaries`. It must **pass** on the clean example.
-2. Temporarily add a deep import to `tests/example.test.ts` (e.g. `import { thing } from "../lib/impl"`). Run `lint:boundaries` again, it must **fail** with `tests-through-entrypoints`.
-3. Revert the deep import. Run once more, it must **pass**.
+Then add a **context pointer** to it from the repo's agent-instructions file (`AGENTS.md` or `CLAUDE.md`, creating `AGENTS.md` if neither exists). One line is enough, e.g. `Packages are deep modules; see [<packages-root>/README.md](./<packages-root>/README.md) before adding or importing one.` This is what makes an agent discover the boundary rule instead of tripping over it.
 
-**Done when:** you have observed a pass, then a fail on the deep import, then a pass again. If step 2 does not fail, the rules are not wired correctly, fix before finishing.
-
-### 7. Document the convention
-
-Write a `README.md` **in the packages folder** (`<packages-root>/README.md`), next to the packages it governs, covering: the `src/packages/<name>/` layout (entry points at the root, `lib/` for implementation, `tests/` for tests), "import only through a package's entry points (its root files)", and how to run `lint:boundaries`. **Discourage barrel files** explicitly, expose several small entry points instead of re-exporting a whole subtree through one index. Keep it to the copy-me snippet plus the four rules in one paragraph each.
-
-Then add a **context pointer** to it from the repo's agent-instructions file, `CLAUDE.md` if present, else `AGENTS.md` (create `AGENTS.md` if neither exists). One line is enough, e.g. `Packages are deep modules, see [src/packages/README.md](./src/packages/README.md) before adding or importing one.` This is what makes an agent discover the boundary rule instead of tripping over it.
-
-**Done when:** `<packages-root>/README.md` exists and discourages barrels, and the repo's `CLAUDE.md`/`AGENTS.md` links to it.
+**Done when:** `<packages-root>/README.md` exists and discourages barrels, and the repo's `AGENTS.md`/`CLAUDE.md` links to it.
 
 ## Notes
 
-- The config's `$1` back-references (dependency-cruiser's group matching) are what let a package reach its own internals while outsiders can't, don't flatten them into separate per-package rules.
-- Public vs private is decided by **depth**: a package's root files are entry points; anything in a subfolder is private. The conventional subfolders are `lib/` (implementation) and `tests/`, but the rule doesn't hardcode them, any subfolder is private, so a new folder never needs a config change. Adding an entry point is just adding a root file, no barrel.
-- Packages are **flat**: one tier of immediate children under the root. A package's internals may nest as deep as you like; a package may not contain another package.
-- Use `.cjs` (not `.js`) so the config's `module.exports` works even in `"type": "module"` repos.
+- Prefer relative-depth or group-matching rules (`$1` back-references or package `exports`) over per-package allowlists so adding a new package never requires editing boundary config.
+- Public vs private is decided by **depth** (or explicit `exports` in workspace packages): a package's root files are entry points; anything in a subfolder is private.
+- Packages are **flat**: one tier of immediate children under `<packages-root>`. A package's internals may nest as deep as you like; a package may not contain another package.

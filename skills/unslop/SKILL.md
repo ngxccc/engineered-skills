@@ -10,6 +10,10 @@ status: stable
 
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone. Rule numbers are stable IDs that other skills cite. A removed rule leaves a gap.
 
+## Scope
+
+Audit prose, headings, code comments, and Mermaid labels or notes for slop. Preserve executable syntax, symbol identifiers, file paths, inline code tokens, and Mermaid keywords or arrows (`sequenceDiagram`, `stateDiagram-v2`, `->>`, `-->`).
+
 1. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 2. No vague attributions ("experts believe"). Name the source or delete.
 3. No AI vocabulary: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.
