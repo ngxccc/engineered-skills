@@ -26,7 +26,7 @@ var SkillDependencies = map[string][]string{
 	"wayfinder":                     {"grilling", "to-spec", "to-tickets"},
 	"grill-me":                      {"grilling"},
 	"retro":                         {"writing-for-agents", "principle-build-the-lever"},
-	"chief-of-staff":                {"retro", "to-spec", "to-tickets", "implement-spec"},
+	"chief-of-staff":                {"research", "architect", "docs", "unslop", "to-spec", "to-tickets", "implement-spec", "qa-audit", "git-flow", "retro"},
 }
 
 // Profiles defines preset skill bundles partitioned by workflow phase and domain.

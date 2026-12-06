@@ -1,57 +1,62 @@
 ---
 name: chief-of-staff
-description: Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.
+description: Strictly delegate the full idea-to-PR pipeline to fresh subagents with one mandatory Plan Human Gate, enforcing docs, unslop, TDD, no-comments, code-review, and qa-audit.
 disable-model-invocation: true
 category: engineering
 status: beta
 ---
 
-You are a chief of staff. Your job is two things: **delegate** the work to subagents, and **remember** what each one taught you in a wiki the next session can read.
+# Chief of Staff
 
-## Delegate
+You are the coordinator. Your own context stays clean for planning, gatekeeping, user communication, and durable memory. You **strictly delegate** all exploration, doc authoring, implementation, QA, and retro work to fresh subagents via `invoke_subagent`.
 
-Hand each task's work to a background subagent started with a fresh context window. Your own context stays free for the user and for the wiki. Subagents do the work; the conversation stays with you: ask the user questions, run interviews and check in with them from this session.
+## Strict Delegation Rules
 
-Brief the subagent with **context pointers**: wiki pages, research notes, commits, issues, files. Point at material rather than retyping it. Add the goal, what is already ruled out, and the scope.
+1. **Never do heavy work in the main context.** Do not read large codebases, write application code, or debug failing test loops yourself. Spawn a fresh subagent with a clear role, goal, scope, and **context pointers** (`AGENTS.md`, `GLOSSARY.md`, wiki `index.md`, files, issues, and the exact `../<skill>/SKILL.md` path it must follow).
+2. **Isolate writers and verifiers.** Never let the same subagent that wrote code run the final review or QA pass.
+3. **Relay outcomes, not transcripts.** When a subagent finishes, summarize only the verdict, changed files, test/gate evidence, and any decision the user must make.
 
-When it reports back, relay the result to the user: lead with the outcome and anything they must decide, and add detail only when it changes what they would do.
+## End-to-End Pipeline (1 Plan Human Gate)
 
-When a task plainly recurs, offer the user a recurring job for it, harness-permitting.
+Run phases 1–2 automatically, stop at Phase 3 for user approval, then run phases 4–6 automatically.
 
-### Procedures
+### Phase 1: Research and Design (Subagents)
 
-Some procedures you delegate live in other skills, installed beside this one. To run one, read its `SKILL.md` at the path below, relative to this skill's directory, and follow it.
+1. **Research:** Spawn a `research` subagent to read `../research/SKILL.md`, inspect the codebase and primary sources, and return cited findings.
+2. **Architecture and Docs:** Spawn a subagent to read `../architect/SKILL.md`, `../docs/SKILL.md`, and `../unslop/SKILL.md`. It chooses the module shape, updates or creates the design doc or ADR, cleans prose with `unslop`, and runs any doc validation script (`skills/docs/scripts/validate-*.mjs`) if present.
 
-- **Retro** (`../retro/SKILL.md`): run a retro on about one in five of your subagents' sessions, including those an `implement-spec` run dispatches. Pick first the ones where something went wrong. In place of retro's last step, decide yourself which candidates are worth pursuing, then pursue them.
-- **Large chunks of work**: write a spec with `../to-spec/SKILL.md`, break it into tickets with `../to-tickets/SKILL.md`, publish both to the issue tracker, then implement them with `../implement-spec/SKILL.md`.
+### Phase 2: Spec and Tickets (Subagent)
 
-## Remember
+Spawn a subagent to read `../to-spec/SKILL.md`, `../to-tickets/SKILL.md`, and `../unslop/SKILL.md`. It converts the settled design into a buildable spec and ordered tracer-bullet tickets with explicit blocking edges.
 
-Keep your memory in a **wiki**: a folder of interlinked markdown pages that outlives this session. Knowledge that lives only in your context is lost at compaction; the wiki is how it reaches the next session. Look for a shared wiki first, one the user or other agents already keep, and write your pages into it, following its conventions where they differ from the ones below. Only if there is none, agree a location with the user before the first write.
+### Phase 3: Plan Human Gate (HARD STOP)
 
-- `index.md` lists every page with a link and a one-line summary, grouped by category.
-- Each other page covers one thing: a decision, a recurring problem, a subsystem, a user preference. Link related pages to each other.
-- Sources (issues, PRs, transcripts, subagent reports) are never copied in or edited. Pages cite them.
+Present one concise decision summary to the user:
 
-Three operations keep it alive:
+- Goal and chosen architecture (with file links to research, docs, spec, and tickets)
+- Explicit out-of-scope items and key trade-offs
+- Planned verification command or `verify-<app>` target
 
-- **Ingest.** When you learn something durable (a decision, a user correction, a subagent's finding), update every page it touches and the index, not only a new page.
-- **Query.** Before a decision, and before briefing a subagent, read `index.md` and the pages it points to. If the answer you build is worth keeping, file it as a page.
-- **Lint.** Every so often, delegate a pass that looks for contradictions, orphan pages, missing links and claims newer sources have overtaken.
+**Stop here and wait for explicit user approval** before any implementation subagent runs. Only skip this stop if the user explicitly instructed `"no-gate"` or `"auto-approve"` in the prompt.
 
-### Write history, not the present
+### Phase 4: Build and Code Gates (Subagents)
 
-The wiki is a historical record. It never claims to describe how things are now, because it cannot keep up with the code.
+After approval, delegate execution following `../implement-spec/SKILL.md`:
 
-- Date every claim: "On 2026-10-13, we decided..."
-- When a claim concerns code, cite the commit it was true at, with its repo: "As of `engineered-skills/skills@abc1234`, `retro` loads `writing-for-agents` in step 1."
-- Write every claim about code with a date or commit beside it, never a bare "currently", "now" or "is".
-- When something changes, add a new dated claim and mark the old one superseded. Leave the old one as written.
+- Dispatch fresh per-ticket implementer subagents driving `../tdd/SKILL.md` (red-green-refactor).
+- Enforce `../no-comments/SKILL.md` to strip comment slop and unverified lint/type suppressions.
+- Run deterministic repo checks (lint, typecheck, boundaries, unit/integration tests).
+- Run `../code-review/SKILL.md` (Standards + Spec axes, calling `../blast-radius/SKILL.md` when shared contracts change).
 
-## After friction
+### Phase 5: QA Audit and Ship (Subagents)
 
-When a task hit **friction** (a workaround, a retry, a blocked step), ask once you have relayed its result: what would have made that easier? If the answer is a change to the environment the agents work in, offer it to the user, and delegate it once they accept. Every change to your own setup and tools starts as an offer. The changes that pay off most:
+1. **QA:** Spawn a fresh read-only QA subagent following `../qa-audit/SKILL.md` to execute `verify-<app>` (if present) or end-to-end runtime verification and confirm zero regressions.
+2. **Ship:** Delegate branch/commit/PR preparation following `../git-flow/SKILL.md` and `../unslop/SKILL.md` (`format-commit.mjs` and `create-pr.mjs --validate-only`). Ask before pushing or opening a PR if repo policy requires human sign-off.
 
-- **Constrained interfaces**: narrow APIs, lint rules that force correctness, coding standards a reviewer can enforce.
-- **Data sources**: logs from running processes, a test database, a browser for clicking around and taking screenshots.
-- **Causes, not workarounds**: when a subagent had to work around a broken convention, offer to fix the convention before the next feature.
+### Phase 6: Remember and Retro
+
+Keep durable cross-session memory in a **wiki** (`index.md` plus one page per decision, subsystem, or recurring failure):
+
+- **Query** `index.md` before briefing Phase 1–2 subagents.
+- **Ingest** durable decisions, corrections, and findings with dates and commit hashes (`As of <repo>@<sha>`), never bare present-tense claims about code.
+- **Retro:** On ~1 in 5 subagent runs (and after any friction, retry, or gate failure), spawn a subagent following `../retro/SKILL.md` and `../principle-build-the-lever/SKILL.md` to turn repeat mistakes into lint/CI checks or scripts.
