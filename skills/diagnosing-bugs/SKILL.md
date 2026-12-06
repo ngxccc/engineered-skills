@@ -119,6 +119,8 @@ Tool preference:
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
+See [references/tracing-tools.md](references/tracing-tools.md) for concrete `chrome-cdp`, debugger (DAP/`dlv`/`--inspect-brk`/`pdb`), `curl` timing, `EXPLAIN (ANALYZE, BUFFERS)`, `pprof`, and `git bisect run` recipes.
+
 ## Phase 5, Fix + regression test
 
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
