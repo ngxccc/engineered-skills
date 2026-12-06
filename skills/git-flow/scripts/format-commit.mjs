@@ -6,7 +6,7 @@
  * Supports imperative mood checks, max 72 chars header length, --signoff, --breaking, and --execute.
  */
 
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 const CONVENTIONAL_TYPES = [
   "feat",
@@ -131,10 +131,10 @@ function validateAndBuildCommit(params) {
   }
   if (params.signoff) {
     try {
-      const userName = execSync("git config user.name", {
+      const userName = execFileSync("git", ["config", "user.name"], {
         encoding: "utf8",
       }).trim();
-      const userEmail = execSync("git config user.email", {
+      const userEmail = execFileSync("git", ["config", "user.email"], {
         encoding: "utf8",
       }).trim();
       if (userName && userEmail) {
@@ -163,7 +163,7 @@ function main() {
 
   if (params.execute) {
     try {
-      execSync(`git commit -m "${fullCommitMsg.replace(/"/g, '\\"')}"`, {
+      execFileSync("git", ["commit", "-m", fullCommitMsg], {
         stdio: "inherit",
       });
       console.log("Commit executed successfully.");

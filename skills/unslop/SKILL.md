@@ -28,7 +28,7 @@ Audit prose, headings, code comments, and Mermaid labels or notes for slop. Pres
 12. One name per thing. Repeat it.
 13. No "from X to Y" unless X and Y sit on a real scale.
 14. No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma. A colon goes before a list or an example, never mid-sentence as a connector.
-15. Don't bold every proper noun or acronym.
+15. Bold sparingly: at most one short anchor per bullet (item name, key term, or total); never bold full sentences, every proper noun, or every acronym.
 16. No bold label and colon that restates its line ("Performance: Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
 17. Sentence case headings. No decorative emojis. Straight quotes.
 18. No chatbot phrases ("I hope this helps!", "Let me know if...").
@@ -38,3 +38,5 @@ Audit prose, headings, code comments, and Mermaid labels or notes for slop. Pres
 22. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
 23. Say what it does, not how it feels. Name the mechanism or the number.
 24. Cut a sentence that could appear unchanged in another project's docs.
+25. Prefer bullets or checklists for rules, steps, and prose descriptions. Use a Markdown table only when comparing short, fixed attributes across rows.
+26. State each rule or fact once in its canonical section; delete cross-section repeats.

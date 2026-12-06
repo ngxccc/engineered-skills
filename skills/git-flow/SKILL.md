@@ -47,7 +47,7 @@ Never squash changes across distinct concerns or modules into a single blob comm
 
 1. **Single Scope**: If all changes belong to one feature or fix, stage and commit together.
 2. **Multiple Scopes**: Slice commits by module/path (`git add <path>`). Commit specs, contracts, and migrations before domain implementation and generated schema syncs.
-3. **Bulleted Descriptions Only**: When proposing atomic commit plans or writing commit bodies, format details as concise, high-signal bullet points (`- ...`) rather than dense paragraphs.
+3. **Bulleted Descriptions Only**: Always separate the commit title/header from the commit body with a single blank line (both in the proposal and in the executed commit). Format body details as concise, high-signal bullet points (`- ...`) rather than dense paragraphs.
 4. **Lean Turnaround**: Draft the formatted commit proposal directly in your markdown response during Step 3 instead of running dry-run scripts just to preview text.
 
 **Completion criterion:** Sliced commit plan is staged logically per path/scope, with each slice independently buildable and testable.
@@ -60,6 +60,7 @@ Never squash changes across distinct concerns or modules into a single blob comm
    ### Proposed Atomic Commit Plan
 
    1. <type>(<scope>): <imperative summary <= 72 chars>
+
       - <concise bullet describing change & why>
    ```
 3. **Explicit Human Confirmation Required**: NEVER execute `git commit` or pass `--execute` to `format-commit.mjs` until the user explicitly confirms approval (e.g., "confirm commit", "approve commit", "execute commit", "LGTM").
@@ -103,7 +104,7 @@ When decomposing Epics into tracer-bullet tasks or creating bug reports:
 
 - `conventional-commits` - Format all messages as `<type>(<scope>): <description>`. Validate via `format-commit.mjs`.
 - `sequential-prs` - Keep PRs small (~<=15–20 hand-written files) and land multi-layer changes sequentially into `main` (merge PR 1 -> pull `main` -> open PR 2).
-- `bulleted-commit-desc` - Commit proposal details and commit body rationale MUST be concise bullet points (`- ...`).
+- `bulleted-commit-desc` - Always separate the commit title from the body with a blank line; commit proposal details and commit body rationale MUST be concise bullet points (`- ...`).
 - `no-close-in-commits` - Reserve Fixes/Closes/Resolves strictly for PR descriptions.
 - `clean-branching` - Use `feature/`, `fix/`, `hotfix/`, `core/`, `chore/`, or `docs/` branch prefixes.
 - `enterprise-pr` - Enforce clean titles and structured body templates without emojis.
