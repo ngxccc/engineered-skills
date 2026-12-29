@@ -122,6 +122,13 @@ func ApplySymlinkMode(cfg *config.Config) {
 
 // EnableSkills links specified skills and updates the config.
 func EnableSkills(kitRepoPath string, skills []string, isGlobal bool, targets []string) ([]string, error) {
+	return EnableSkillsWithMode(kitRepoPath, skills, isGlobal, targets, "symlink")
+}
+
+func EnableSkillsWithMode(kitRepoPath string, skills []string, isGlobal bool, targets []string, installMode string) ([]string, error) {
+	if installMode == "" {
+		installMode = "symlink"
+	}
 	if len(skills) == 0 {
 		return nil, fmt.Errorf("no skills provided")
 	}
@@ -177,8 +184,14 @@ func EnableSkills(kitRepoPath string, skills []string, isGlobal bool, targets []
 					_ = os.RemoveAll(destPath)
 				}
 			}
-			if err := os.Symlink(srcPath, destPath); err != nil {
-				return nil, fmt.Errorf("failed to symlink %s -> %s: %w", destPath, srcPath, err)
+			if installMode == "copy" {
+				if err := CopyDir(srcPath, destPath); err != nil {
+					return nil, fmt.Errorf("failed to copy %s -> %s: %w", srcPath, destPath, err)
+				}
+			} else {
+				if err := os.Symlink(srcPath, destPath); err != nil {
+					return nil, fmt.Errorf("failed to symlink %s -> %s: %w", destPath, srcPath, err)
+				}
 			}
 		}
 	}
@@ -196,7 +209,7 @@ func EnableSkills(kitRepoPath string, skills []string, isGlobal bool, targets []
 		cfg = &config.Config{
 			Version:        "1.0.0",
 			UpdatedAt:      time.Now().Format(time.RFC3339),
-			InstallMode:    "symlink",
+			InstallMode:    installMode,
 			SymlinkScope:   "bulk",
 			KitRepoPath:    kitRepoPath,
 			IsGlobal:       isGlobal,

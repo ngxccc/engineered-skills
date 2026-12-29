@@ -14,7 +14,7 @@ import (
 	"github.com/mattn/go-isatty"
 )
 
-func parseSubcommand(args []string) (subcmd string, isGlobal bool, globalTargets []string, kitPath string, cmdArgs []string) {
+func parseSubcommand(args []string) (subcmd string, isGlobal bool, globalTargets []string, kitPath string, installMode string, cmdArgs []string) {
 	isKnownTarget := func(s string) bool {
 		parts := strings.Split(s, ",")
 		for _, p := range parts {
@@ -80,6 +80,10 @@ func parseSubcommand(args []string) (subcmd string, isGlobal bool, globalTargets
 		} else if arg == "--kit-path" && i+1 < len(args) {
 			kitPath = args[i+1]
 			i++
+		} else if arg == "-copy" || arg == "--copy" {
+			installMode = "copy"
+		} else if arg == "-symlink" || arg == "--symlink" || arg == "-link" || arg == "--link" {
+			installMode = "symlink"
 		} else if arg == "enable" || arg == "disable" || arg == "list" || arg == "status" || arg == "sync" || arg == "help" {
 			subcmd = arg
 		} else if !strings.HasPrefix(arg, "-") {
@@ -106,7 +110,7 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, tui.CyanStyle.Render(tui.IconLogo+" ENGINEERED SKILLS")+" "+tui.BadgeStyle.Render("v"+version)+"  "+tui.GrayStyle.Render("Interactive Harness Customizer\n"))
 	fmt.Fprintln(w, "Usage:")
 	fmt.Fprintln(w, "  engineered-cli [flags]")
-	fmt.Fprintln(w, "  engineered-cli enable [--global[=<target>]] [-t <target>] <skill1> [skill2...]")
+	fmt.Fprintln(w, "  engineered-cli enable [--global[=<target>]] [-t <target>] [--copy|--symlink] <skill1> [skill2...]")
 	fmt.Fprintln(w, "  engineered-cli disable [--global[=<target>]] [-t <target>] <skill1> [skill2...]")
 	fmt.Fprintln(w, "  engineered-cli sync [--global] [-t <target>] [--kit-path <path>]")
 	fmt.Fprintln(w, "  engineered-cli status | list")
@@ -140,7 +144,7 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  engineered-cli status                         (Check current active skills)")
 }
 
-func handleSubcommand(subcmd string, isGlobal bool, globalTargets []string, kitPathOpt string, cmdArgs []string, stdout, stderr io.Writer) (bool, error) {
+func handleSubcommand(subcmd string, isGlobal bool, globalTargets []string, kitPathOpt string, installMode string, cmdArgs []string, stdout, stderr io.Writer) (bool, error) {
 	kitRepoPath := config.ResolveKitRepoPath(kitPathOpt, isGlobal)
 	switch subcmd {
 	case "help":
@@ -198,7 +202,7 @@ func handleSubcommand(subcmd string, isGlobal bool, globalTargets []string, kitP
 				}
 			}
 		}
-		enabled, err := installer.EnableSkills(kitRepoPath, skillList, isGlobal, globalTargets)
+		enabled, err := installer.EnableSkillsWithMode(kitRepoPath, skillList, isGlobal, globalTargets, installMode)
 		if err != nil {
 			return true, fmt.Errorf("error enabling skills: %w", err)
 		}

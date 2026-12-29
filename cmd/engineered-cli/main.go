@@ -31,9 +31,9 @@ func run(args []string, stdout, stderr io.Writer) error {
 		return runDocsLint(args[1:], stdout, stderr)
 	}
 	if len(args) > 0 {
-		subcmd, isGlobal, globalTargets, kitPath, cmdArgs := parseSubcommand(args)
+		subcmd, isGlobal, globalTargets, kitPath, installMode, cmdArgs := parseSubcommand(args)
 		if subcmd != "" {
-			handled, err := handleSubcommand(subcmd, isGlobal, globalTargets, kitPath, cmdArgs, stdout, stderr)
+			handled, err := handleSubcommand(subcmd, isGlobal, globalTargets, kitPath, installMode, cmdArgs, stdout, stderr)
 			if handled {
 				return err
 			}

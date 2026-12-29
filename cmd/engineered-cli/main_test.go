@@ -226,9 +226,12 @@ func TestResolveDependencies(t *testing.T) {
 }
 
 func TestParseSubcommand(t *testing.T) {
-	subcmd, isGlobal, targets, kitPath, cmdArgs := parseSubcommand([]string{"enable", "dashboard-ui", "tdd"})
+	subcmd, isGlobal, targets, kitPath, installMode, cmdArgs := parseSubcommand([]string{"enable", "dashboard-ui", "tdd", "-copy"})
 	if subcmd != "enable" {
 		t.Errorf("Expected subcmd 'enable', got '%s'", subcmd)
+	}
+	if installMode != "copy" {
+		t.Errorf("Expected installMode 'copy', got '%s'", installMode)
 	}
 	if isGlobal {
 		t.Errorf("Expected isGlobal false, got true")
@@ -240,7 +243,7 @@ func TestParseSubcommand(t *testing.T) {
 		t.Errorf("Unexpected cmdArgs: %v", cmdArgs)
 	}
 
-	subcmd, isGlobal, targets, kitPath, cmdArgs = parseSubcommand([]string{"--global", "claude", "enable", "git-flow"})
+	subcmd, isGlobal, targets, kitPath, _, cmdArgs = parseSubcommand([]string{"--global", "claude", "enable", "git-flow"})
 	if subcmd != "enable" || !isGlobal {
 		t.Errorf("Expected enable + global, got subcmd=%s, isGlobal=%v", subcmd, isGlobal)
 	}
@@ -251,7 +254,7 @@ func TestParseSubcommand(t *testing.T) {
 		t.Errorf("Unexpected cmdArgs: %v", cmdArgs)
 	}
 
-	subcmd, isGlobal, targets, kitPath, cmdArgs = parseSubcommand([]string{"sync", "--global", "-t", "agents", "--kit-path", "/tmp/kit"})
+	subcmd, isGlobal, targets, kitPath, _, cmdArgs = parseSubcommand([]string{"sync", "--global", "-t", "agents", "--kit-path", "/tmp/kit"})
 	if subcmd != "sync" || !isGlobal {
 		t.Errorf("Expected sync + global, got subcmd=%s, isGlobal=%v", subcmd, isGlobal)
 	}
@@ -259,7 +262,7 @@ func TestParseSubcommand(t *testing.T) {
 		t.Errorf("Unexpected sync parse: targets=%v kitPath=%s cmdArgs=%v", targets, kitPath, cmdArgs)
 	}
 
-	subcmd, isGlobal, targets, kitPath, cmdArgs = parseSubcommand([]string{"disable", "-g", "-t", "omp", "dashboard-ui"})
+	subcmd, isGlobal, targets, kitPath, _, cmdArgs = parseSubcommand([]string{"disable", "-g", "-t", "omp", "dashboard-ui"})
 	if subcmd != "disable" || !isGlobal {
 		t.Errorf("Expected disable + global, got subcmd=%s, isGlobal=%v", subcmd, isGlobal)
 	}
@@ -270,7 +273,7 @@ func TestParseSubcommand(t *testing.T) {
 		t.Errorf("Unexpected cmdArgs: %v", cmdArgs)
 	}
 
-	subcmd, _, _, _, _ = parseSubcommand([]string{"status"})
+	subcmd, _, _, _, _, _ = parseSubcommand([]string{"status"})
 	if subcmd != "status" {
 		t.Errorf("Expected status subcmd, got %s", subcmd)
 	}
@@ -803,5 +806,34 @@ func TestMigrateLegacyDirectorySymlink(t *testing.T) {
 	skillFi, err := os.Lstat(skillSymlink)
 	if err != nil || skillFi.Mode()&os.ModeSymlink == 0 {
 		t.Fatalf("Expected symlink at %s", skillSymlink)
+	}
+}
+
+func TestEnableSubcommandCopyFlag(t *testing.T) {
+	kitDir := t.TempDir()
+	projDir := t.TempDir()
+	skillDir := filepath.Join(kitDir, "skills", "no-comments")
+	if err := os.MkdirAll(skillDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(skillDir, "SKILL.md"), []byte("---\nname: no-comments\ndescription: test\ncategory: engineering\nstatus: stable\n---\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Chdir(projDir)
+
+	var out, errOut bytes.Buffer
+	err := run([]string{"enable", "-t", "agents", "--kit-path", kitDir, "no-comments", "-copy"}, &out, &errOut)
+	if err != nil {
+		t.Fatalf("run(enable -copy) failed: %v", err)
+	}
+
+	dest := filepath.Join(projDir, ".agents", "skills", "no-comments")
+	fi, err := os.Lstat(dest)
+	if err != nil {
+		t.Fatalf("expected %s to exist: %v", dest, err)
+	}
+	if fi.Mode()&os.ModeSymlink != 0 || !fi.IsDir() {
+		t.Fatalf("expected real directory (copy mode) at %s, got mode %v", dest, fi.Mode())
 	}
 }

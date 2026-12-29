@@ -90,3 +90,27 @@ func TestApplyCopyModeAndApplySymlinkMode(t *testing.T) {
 		t.Fatalf("expected symlink at %s, err=%v", symSkill, err)
 	}
 }
+
+func TestEnableSkillsWithCopyMode(t *testing.T) {
+	kitDir, projDir := setupKitAndProject(t, "no-comments")
+
+	enabled, err := EnableSkillsWithMode(kitDir, []string{"no-comments"}, false, []string{"agents"}, "copy")
+	if err != nil {
+		t.Fatalf("EnableSkillsWithMode(copy) failed: %v", err)
+	}
+	if !slices.Equal(enabled, []string{"no-comments"}) {
+		t.Fatalf("unexpected enabled list: %v", enabled)
+	}
+
+	dest := filepath.Join(projDir, ".agents", "skills", "no-comments")
+	fi, err := os.Lstat(dest)
+	if err != nil {
+		t.Fatalf("expected copied dir at %s: %v", dest, err)
+	}
+	if fi.Mode()&os.ModeSymlink != 0 || !fi.IsDir() {
+		t.Fatalf("expected real directory (not symlink) at %s", dest)
+	}
+	if _, err := os.Stat(filepath.Join(dest, "SKILL.md")); err != nil {
+		t.Fatalf("expected SKILL.md inside copied dir: %v", err)
+	}
+}
