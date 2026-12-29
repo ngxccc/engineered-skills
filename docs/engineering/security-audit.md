@@ -11,12 +11,12 @@ It operates in two distinct modes:
 
 Invoke `security-audit` (or let the model reach for it) whenever you need a security review, threat-boundary check, or full codebase audit:
 
-| Your situation                                                          | Reach for                                                    |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Full codebase audit, pen-test review, or formal audit report            | `security-audit` (explicitly request full audit mode)        |
-| Focused security question or reviewing a specific auth/isolation module | `security-audit` (guidance mode)                             |
-| Routine PR / diff review against repo standards and spec                | [code-review](https://aihero.dev/skills-code-review)         |
-| Hard bug or regression with a reproducible failing command              | [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs) |
+| Your situation                                                          | Reach for                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------- |
+| Full codebase audit, pen-test review, or formal audit report            | `security-audit` (explicitly request full audit mode) |
+| Focused security question or reviewing a specific auth/isolation module | `security-audit` (guidance mode)                      |
+| Routine PR / diff review against repo standards and spec                | [code-review](./code-review.md)                       |
+| Hard bug or regression with a reproducible failing command              | [diagnosing-bugs](./diagnosing-bugs.md)               |
 
 ## Common questions
 

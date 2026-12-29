@@ -1,30 +1,30 @@
 ## What it does
 
-`retro` looks back over a coding [session](https://www.aihero.dev/ai-coding-dictionary/session) and suggests improvements to the agent's **[environment](https://www.aihero.dev/ai-coding-dictionary/environment)**, so the next run goes better. It reads the session's own record (the current one by default, or one you point it at in the session logs), finds the moments the agent struggled, and hands you a list of candidate fixes, most severe first.
+`retro` looks back over a coding session and suggests improvements to the agent's **environment**, so the next run goes better. It reads the session's own record (the current one by default, or one you point it at in the session logs), finds the moments the agent struggled, and hands you a list of candidate fixes, most severe first.
 
-It changes the environment, not the code. The bug the agent shipped, the file it took twenty [tool calls](https://www.aihero.dev/ai-coding-dictionary/tool-call) to find, the rule the reviewer missed: `retro` doesn't fix any of them in place. It asks what about the repo let them happen, and proposes the check, the pointer, or the standard that stops them happening again. It also only proposes; nothing changes until you pick a candidate.
+It changes the environment, not the code. The bug the agent shipped, the file it took twenty tool calls to find, the rule the reviewer missed: `retro` doesn't fix any of them in place. It asks what about the repo let them happen, and proposes the check, the pointer, or the standard that stops them happening again. It also only proposes; nothing changes until you pick a candidate.
 
 ## When to reach for it
 
 You invoke this by typing `/retro`, and the agent won't reach for it on its own.
 
-Reach for it at the end of a session that felt harder than it should have: the agent went looking for something for too long, made a mistake a machine could have caught, or needed information it had no way to get. A smooth session has little to teach; a painful one is where the findings are. If what you want is a verdict on the code the session produced, use [code-review](https://aihero.dev/skills-code-review) instead.
+Reach for it at the end of a session that felt harder than it should have: the agent went looking for something for too long, made a mistake a machine could have caught, or needed information it had no way to get. A smooth session has little to teach; a painful one is where the findings are. If what you want is a verdict on the code the session produced, use [code-review](./code-review.md) instead.
 
 ## Where the findings land
 
 Each candidate belongs to one category, and the category decides where the fix goes:
 
-| What went wrong in the session                       | Fix it with                                                                                                                           |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| The agent took a long time to find a file or fact    | A **navigation pointer** from a file it already reads                                                                                 |
-| It made a mistake a tool could have caught           | An **[automated check](https://www.aihero.dev/ai-coding-dictionary/automated-check)**: lint rule, type, test, pre-commit hook, CI job |
-| The reviewer missed a judgement-call mistake         | A rule in `CODING_STANDARDS.md` for the reviewer agent                                                                                |
-| `AGENTS.md` or `CLAUDE.md` is large                  | Move its steering out, into standards or checks                                                                                       |
-| A tool call was expensive for what it returned       | Streamline the tool, or replace it                                                                                                    |
-| A steering file is full of lines that change nothing | Delete the **no-ops**                                                                                                                 |
-| The agent needed information it couldn't reach       | Widen its access: tee the dev server log to a file, give read-only access to a service                                                |
+| What went wrong in the session                       | Fix it with                                                                            |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| The agent took a long time to find a file or fact    | A **navigation pointer** from a file it already reads                                  |
+| It made a mistake a tool could have caught           | An **automated check**: lint rule, type, test, pre-commit hook, CI job                 |
+| The reviewer missed a judgement-call mistake         | A rule in `CODING_STANDARDS.md` for the reviewer agent                                 |
+| `AGENTS.md` or `CLAUDE.md` is large                  | Move its steering out, into standards or checks                                        |
+| A tool call was expensive for what it returned       | Streamline the tool, or replace it                                                     |
+| A steering file is full of lines that change nothing | Delete the **no-ops**                                                                  |
+| The agent needed information it couldn't reach       | Widen its access: tee the dev server log to a file, give read-only access to a service |
 
-The leading idea is that standards belong to the **reviewer**, not the implementer. The implementing agent carries the most context pressure: it explores, writes code, and debugs failures. The reviewing agent receives a diff and nothing else. So a new rule goes where there is room to apply it, in review, and never in [AGENTS.md](https://www.aihero.dev/ai-coding-dictionary/agents-md), which loads into every session's [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) whether it's relevant or not.
+The leading idea is that standards belong to the **reviewer**, not the implementer. The implementing agent carries the most context pressure: it explores, writes code, and debugs failures. The reviewing agent receives a diff and nothing else. So a new rule goes where there is room to apply it, in review, and never in AGENTS.md, which loads into every session's context window whether it's relevant or not.
 
 Before any rule gets written, the violation is classified and escalated along a **4-level enforcement ladder**:
 
@@ -39,7 +39,7 @@ Every newly proposed check must be **proven to fail on a real past mistake** fro
 
 **Does it write the lint rule itself, or wait for a yes? Can I wire it to run after every session?**
 
-It waits. `retro` only proposes; nothing changes until you pick a candidate, so there's no hand-editing and no auto-applied hook either. That is deliberate: one user asked for exactly this after being "burned by auto-hooks that blocked good changes." Deciding what deserves a permanent check takes judgement, so the skill stays [human-in-the-loop](https://www.aihero.dev/ai-coding-dictionary/human-in-the-loop) and user-invoked. Some users do chain it after every implementation run, but a smooth session has little to teach, and running it on every one mostly produces rules nobody needed. There is no dry-run mode: a proposed check is built like any other code, so try it against the repo before you let it block merges.
+It waits. `retro` only proposes; nothing changes until you pick a candidate, so there's no hand-editing and no auto-applied hook either. That is deliberate: one user asked for exactly this after being "burned by auto-hooks that blocked good changes." Deciding what deserves a permanent check takes judgement, so the skill stays human-in-the-loop and user-invoked. Some users do chain it after every implementation run, but a smooth session has little to teach, and running it on every one mostly produces rules nobody needed. There is no dry-run mode: a proposed check is built like any other code, so try it against the repo before you let it block merges.
 
 **Won't this pile up lint rules forever? Does it ever suggest removing one?**
 
@@ -51,19 +51,19 @@ That's the sharpest critique it gets. One user found that "once the job is finis
 
 **My session is long. Run it now, or start fresh?**
 
-By default it reviews the current session, which is the best case: the struggles are still in the context window. If the session has drifted out of the [smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone) already, [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) and point a fresh `/retro` at the previous session in the session logs instead.
+By default it reviews the current session, which is the best case: the struggles are still in the context window. If the session has drifted out of the smart zone already, clear and point a fresh `/retro` at the previous session in the session logs instead.
 
 **The agent keeps making the same mistake. Should I add a line to `CLAUDE.md`?**
 
-Usually not, and that's the most common place `retro` pushes back. A line in `CLAUDE.md` is loaded into every session, dilutes everything else in the file, and drifts as the code changes. If the mistake is mechanical, the fix is a check that fails. If it's a judgement call, it goes in the coding standards the reviewer reads. `AGENTS.md` and `CLAUDE.md` are for navigation pointers, and little else. For the same reason `retro` is not a [memory system](https://www.aihero.dev/ai-coding-dictionary/memory-system): it doesn't store what happened, it changes the environment so it can't happen again.
+Usually not, and that's the most common place `retro` pushes back. A line in `CLAUDE.md` is loaded into every session, dilutes everything else in the file, and drifts as the code changes. If the mistake is mechanical, the fix is a check that fails. If it's a judgement call, it goes in the coding standards the reviewer reads. `AGENTS.md` and `CLAUDE.md` are for navigation pointers, and little else. For the same reason `retro` is not a memory system: it doesn't store what happened, it changes the environment so it can't happen again.
 
 **My setup mentions `CODING_STANDARDS.md` and I don't have one. Where does it come from?**
 
-Nothing ships the file. The first time a session turns up a judgement-call rule for the reviewer, `retro` proposes starting it, and once you accept, [code-review](https://aihero.dev/skills-code-review) reads it from then on. Any other standards doc you already keep, such as `CONTRIBUTING.md`, works the same way.
+Nothing ships the file. The first time a session turns up a judgement-call rule for the reviewer, `retro` proposes starting it, and once you accept, [code-review](./code-review.md) reads it from then on. Any other standards doc you already keep, such as `CONTRIBUTING.md`, works the same way.
 
 **How is it different from `improve-codebase-architecture`?**
 
-The input. [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) needs nothing but the code and looks for structural improvements to it. `retro` needs a session history, and improves the environment the agent works in rather than the code. They sit side by side; neither replaces the other.
+The input. [improve-codebase-architecture](./improve-codebase-architecture.md) needs nothing but the code and looks for structural improvements to it. `retro` needs a session history, and improves the environment the agent works in rather than the code. They sit side by side; neither replaces the other.
 
 ## It's working if
 
@@ -82,7 +82,7 @@ grill-with-docs → to-spec → to-tickets → implement → code-review → ret
 
 Run it after a build worth learning from, in the same session or pointed at that session's log. A smooth build can skip it.
 
-- [code-review](https://aihero.dev/skills-code-review) is the reviewer agent `retro` most often tunes: new coding standards land where its Standards axis reads them.
-- [writing-for-agents](https://aihero.dev/skills-writing-for-agents) sets the writing style for every steering file and skill `retro` proposes, and `retro` loads it before it starts.
+- [code-review](./code-review.md) is the reviewer agent `retro` most often tunes: new coding standards land where its Standards axis reads them.
+- [writing-for-agents](../productivity/writing-for-agents.md) sets the writing style for every steering file and skill `retro` proposes, and `retro` loads it before it starts.
 
-[ask-skills](https://aihero.dev/skills-ask-skills) routes across the whole set when you are unsure which skill the situation wants.
+[ask-skills](./ask-skills.md) routes across the whole set when you are unsure which skill the situation wants.

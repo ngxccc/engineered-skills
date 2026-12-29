@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-Invoke `blast-radius` directly when reviewing a risky change or asking "what could this break?", or let [code-review](https://aihero.dev/skills-code-review) invoke it in Step 5 when a diff modifies shared interfaces, schemas, DTOs, or cross-layer contracts.
+Invoke `blast-radius` directly when reviewing a risky change or asking "what could this break?", or let [code-review](./code-review.md) invoke it in Step 5 when a diff modifies shared interfaces, schemas, DTOs, or cross-layer contracts.
 
 ## Common questions
 

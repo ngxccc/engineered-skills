@@ -10,7 +10,7 @@ It is a prompt-driven skill, not a deterministic script. It reads your `git remo
 
 ## When to reach for it
 
-Reach for it once per repo, before the first use of any other engineering skill. If [triage](https://aihero.dev/skills-triage), [to-spec](https://aihero.dev/skills-to-spec), [to-tickets](https://aihero.dev/skills-to-tickets) or [wayfinder](https://aihero.dev/skills-wayfinder) start guessing where your issues go, or apply labels your tracker doesn't have, they have not been set up here yet.
+Reach for it once per repo, before the first use of any other engineering skill. If [triage](./triage.md), [to-spec](./to-spec.md), [to-tickets](./to-tickets.md) or [wayfinder](./wayfinder.md) start guessing where your issues go, or apply labels your tracker doesn't have, they have not been set up here yet.
 
 It is reachable by typing `/setup-repo`, and a repo already halfway through a project is a fine place to run it; the skill reads what is already there and no earlier work is wasted.
 
@@ -52,7 +52,7 @@ The tracker options:
 
 The first three ship as templates in the skill and work out of the box. Local markdown is a first-class option, not a fallback: a solo project with no remote is fully supported. One caveat is worth repeating: don't use local markdown if you're using GitHub. They are alternatives, not layers.
 
-"Other" is not a stub either. It is the reason Jira, Linear, Azure DevOps and Beads all work: you describe the workflow, the skill records your prose in `docs/standards/issue-tracker.md`, and the downstream skills follow the prose. The community has already done this — a Jira-over-[MCP](https://www.aihero.dev/ai-coding-dictionary/mcp) variant, a Gitea CLI shaped like `gh`, a hand-built local dashboard.
+"Other" is not a stub either. It is the reason Jira, Linear, Azure DevOps and Beads all work: you describe the workflow, the skill records your prose in `docs/standards/issue-tracker.md`, and the downstream skills follow the prose. The community has already done this — a Jira-over-MCP variant, a Gitea CLI shaped like `gh`, a hand-built local dashboard.
 
 The seven standards pillars are opinionated defaults, each seeded from a high-density template: code-comment taxonomy, API and error handling, database and migrations, concurrency and locking, testing and fixtures, security and cryptography, and git flow and PRs. You approve them per pillar, and they are written to `docs/standards/*.md` so you can edit them by hand afterwards.
 
@@ -72,9 +72,9 @@ It prefers `AGENTS.md` and only falls back to `CLAUDE.md` when that is the file 
 
 **It didn't create my triage labels.**
 
-It does now, on GitHub and GitLab: the configured vocabulary is recorded in `docs/standards/issue-tracker.md`, and setup creates each label the tracker lacks (`gh label create` / `glab label create`). If your tracker already uses the canonical names, the mapping is an identity table and there is nothing left to create. [wayfinder](https://aihero.dev/skills-wayfinder)'s `wayfinder:map` and `wayfinder:<type>` labels are still not created here, and `gh issue create --label <missing>` fails outright rather than creating the label, so create those by hand before the first wayfinder run on a GitHub repo.
+It does now, on GitHub and GitLab: the configured vocabulary is recorded in `docs/standards/issue-tracker.md`, and setup creates each label the tracker lacks (`gh label create` / `glab label create`). If your tracker already uses the canonical names, the mapping is an identity table and there is nothing left to create. [wayfinder](./wayfinder.md)'s `wayfinder:map` and `wayfinder:<type>` labels are still not created here, and `gh issue create --label <missing>` fails outright rather than creating the label, so create those by hand before the first wayfinder run on a GitHub repo.
 
-**Can I configure the other skills' behaviour here — [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) cadence, question format, tone?**
+**Can I configure the other skills' behaviour here — grilling cadence, question format, tone?**
 
 No. It configures four things: tracker, labels, domain doc layout, and the engineering standards. There have been direct requests to make it the home for per-user preferences, and the standing answer is that skills stay opinionated: _"Config is death."_ Preferences belong in your `AGENTS.md` / `CLAUDE.md` as plain instructions, which every skill already reads.
 
@@ -97,4 +97,4 @@ One long-standing complaint says yes, in these words: _"having a skill to set up
 
 ## Where it fits
 
-`setup-repo` is the **run-once setup** for the engineering flow, the precondition everything else assumes rather than a step in the chain. Its neighbours are its readers: [triage](https://aihero.dev/skills-triage), which applies the label vocabulary written here; [to-spec](https://aihero.dev/skills-to-spec) and [to-tickets](https://aihero.dev/skills-to-tickets), which publish into the tracker named here; and [wayfinder](https://aihero.dev/skills-wayfinder), which reads the "Wayfinding operations" section of the same tracker file to know how maps and child [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) are stored. The standards files are read by [implement](https://aihero.dev/skills-implement) before it writes code, by [tdd](https://aihero.dev/skills-tdd) before it writes a test, and by [code-review](https://aihero.dev/skills-code-review) as the Standards axis. The domain-doc layout it records is the one [domain-modeling](https://aihero.dev/skills-domain-modeling) fills in later — it creates `GLOSSARY.md` and ADRs lazily, when a term or decision actually gets resolved, so an empty repo after setup is the expected state. For which skill to reach for next, [ask-skills](https://aihero.dev/skills-ask-skills) routes the whole set.
+`setup-repo` is the **run-once setup** for the engineering flow, the precondition everything else assumes rather than a step in the chain. Its neighbours are its readers: [triage](./triage.md), which applies the label vocabulary written here; [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md), which publish into the tracker named here; and [wayfinder](./wayfinder.md), which reads the "Wayfinding operations" section of the same tracker file to know how maps and child tickets are stored. The standards files are read by [implement](./implement.md) before it writes code, by [tdd](./tdd.md) before it writes a test, and by [code-review](./code-review.md) as the Standards axis. The domain-doc layout it records is the one [domain-modeling](./domain-modeling.md) fills in later — it creates `GLOSSARY.md` and ADRs lazily, when a term or decision actually gets resolved, so an empty repo after setup is the expected state. For which skill to reach for next, [ask-skills](./ask-skills.md) routes the whole set.

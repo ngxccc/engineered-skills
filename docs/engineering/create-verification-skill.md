@@ -12,7 +12,7 @@ Type `/create-verification-skill` when a project has no scripted, repeatable way
 
 **Does it replace unit or integration tests?**
 
-No. Unit/integration tests belong to [tdd](https://aihero.dev/skills-tdd); `create-verification-skill` builds the repeatable end-to-end verification harness and feature map for proving real app behavior.
+No. Unit/integration tests belong to [tdd](./tdd.md); `create-verification-skill` builds the repeatable end-to-end verification harness and feature map for proving real app behavior.
 
 **What happens if seed data or local startup is broken?**
 

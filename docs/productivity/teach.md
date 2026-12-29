@@ -11,11 +11,11 @@ It operates adaptively across two execution modes:
 
 Invoke `/teach` when mastering complex software engineering concepts, deep architectural mechanics, or technical domains:
 
-| What you want                                                | What to reach for                                |
-| ------------------------------------------------------------ | ------------------------------------------------ |
-| Learn a technical topic, framework, or architectural pattern | `/teach`                                         |
-| Sharpen existing plans or assumptions via interview          | [grill-me](https://aihero.dev/skills-grill-me)   |
-| Delegate reading legwork to a background agent               | [research](https://aihero.dev/skills-research)   |
+| What you want                                                | What to reach for                      |
+| ------------------------------------------------------------ | -------------------------------------- |
+| Learn a technical topic, framework, or architectural pattern | `/teach`                               |
+| Sharpen existing plans or assumptions via interview          | [grilling](./grilling.md)              |
+| Delegate reading legwork to a background agent               | [research](../engineering/research.md) |
 
 ## Common questions
 

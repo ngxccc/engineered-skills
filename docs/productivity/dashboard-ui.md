@@ -14,12 +14,12 @@ It operates with designer discipline:
 
 Reach for `/dashboard-ui` whenever building, auditing, or refactoring in-app interfaces:
 
-| What you want                                          | What to reach for                                    |
-| :----------------------------------------------------- | :--------------------------------------------------- |
-| Build in-app dashboards, tables, forms, or settings    | `/dashboard-ui`                                      |
-| Audit whole UI & copy against 38 general AI-slop rules | [anti-slop](https://aihero.dev/skills-anti-slop)     |
-| Polish human text, strip corporate buzzwords           | [unslop](https://aihero.dev/skills-unslop)           |
-| Review code changes or PR before merge                 | [code-review](https://aihero.dev/skills-code-review) |
+| What you want                                       | What to reach for                                                             |
+| :-------------------------------------------------- | :---------------------------------------------------------------------------- |
+| Build in-app dashboards, tables, forms, or settings | `/dashboard-ui`                                                               |
+| Audit UI against anti-slop rules                    | [anti-slop-rules.md](../../skills/dashboard-ui/references/anti-slop-rules.md) |
+| Polish human text, strip corporate buzzwords        | [unslop](./unslop.md)                                                         |
+| Review code changes or PR before merge              | [code-review](../engineering/code-review.md)                                  |
 
 ## Common questions
 
