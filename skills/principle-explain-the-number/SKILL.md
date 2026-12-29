@@ -3,6 +3,7 @@ name: principle-explain-the-number
 description: "Before trusting, reporting, or acting on any metric, speedup, or benchmark, name the limiting factor, rule out noise, and prove the measurement reflects the real work."
 category: engineering
 status: stable
+disable-model-invocation: true
 ---
 
 # Explain the Number

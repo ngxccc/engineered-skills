@@ -25,9 +25,9 @@ cp ~/workspace/40-tools/engineered-skills/bin/engineered-cli ~/.local/bin/
 engineered-cli --global --target all --profile core --yes
 
 # Or enable specific skills globally for a chosen harness:
-engineered-cli enable --global claude grill-me
-engineered-cli enable --global omp grill-me
-engineered-cli enable --global all grill-me
+engineered-cli enable --global claude grilling
+engineered-cli enable --global omp grilling
+engineered-cli enable --global all grilling
 
 #### Tier 2: Manage Project Skills (Fast Toggles)
 
@@ -97,7 +97,7 @@ Addresses four core failure modes in AI agent development:
 
 | Failure Mode                | Root Cause                                            | Solution Skill                                                                                                                                                        |
 | :-------------------------- | :---------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Misalignment**         | Agent builds without understanding human intent.      | [`/grill-me`](./skills/grill-me/SKILL.md), [`/grill-with-docs`](./skills/grill-with-docs/SKILL.md) — Relentlessly interviews intent before writing code.              |
+| **1. Misalignment**         | Agent builds without understanding human intent.      | [`grilling`](./skills/grilling/SKILL.md), [`/grill-with-docs`](./skills/grill-with-docs/SKILL.md) — Relentlessly interviews intent before writing code.               |
 | **2. Verbosity & Jargon**   | Missing domain language causes agent token waste.     | [`domain-modeling`](./skills/domain-modeling/SKILL.md) — Builds Ubiquitous Language (`GLOSSARY.md`) to decode project jargon.                                         |
 | **3. Non-Working Code**     | Missing feedback loops during implementation.         | [`/tdd`](./skills/tdd/SKILL.md), [`diagnosing-bugs`](./skills/diagnosing-bugs/SKILL.md) — Red-green-refactor testing and gated debugging loops.                       |
 | **4. Architecture Entropy** | Fast coding leads to complex "ball-of-mud" codebases. | [`/to-spec`](./skills/to-spec/SKILL.md), [`/improve-codebase-architecture`](./skills/improve-codebase-architecture/SKILL.md) — Enforces deep modules and clean seams. |
@@ -106,7 +106,7 @@ Addresses four core failure modes in AI agent development:
 
 ## Reference
 
-These split on one axis — who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/grill-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
+These follow a **Hub & Leaf** layout to keep always-on prompt overhead small. **Model-invoked** skills (`13`) stay visible in `<skills>` for auto-routing; **User-invoked** skills (`44`, including leaf skills and human gates) set `disable-model-invocation: true` and are loaded on demand via `/<skill>` or through `skill-router` (`../<name>/SKILL.md`).
 
 ### Engineering
 
@@ -136,32 +136,32 @@ Skills used daily for code work.
 - **[interrogate](./skills/interrogate/SKILL.md)** — Run an adversarial multi-angle stress test on a change or design, keeping only findings backed by concrete execution or code-trace evidence.
 - **[arena](./skills/arena/SKILL.md)** — Spawn parallel candidates in isolated workspaces against an explicit rubric, cross-judge, pick one base, graft winning parts, and verify.
 - **[benchmark-checklist](./skills/benchmark-checklist/SKILL.md)** — Vet a performance measurement (limiter, tuning, limits, errors, repeatability, relevance, and work done) before reporting or acting on it.
+- **[prototype](./skills/prototype/SKILL.md)** — Build a throwaway prototype to answer a design question — a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
+- **[research](./skills/research/SKILL.md)** — Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
+- **[domain-modeling](./skills/domain-modeling/SKILL.md)** — Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
+- **[architect](./skills/architect/SKILL.md)** — Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
+- **[wizard](./skills/wizard/SKILL.md)** — Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
+- **[blast-radius](./skills/blast-radius/SKILL.md)** — Find what a change could break beyond the diff and prove the key safety invariant by running real code.
+- **[no-comments](./skills/no-comments/SKILL.md)** — Strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions from a diff or target path before review.
+- **[property-testing](./skills/property-testing/SKILL.md)** — Property-based tests (`fast-check`, `Hypothesis`, Go `rapid`, Rust `proptest`) and autonomous UI exploration with `@antithesishq/bombadil`.
+- **[formal-verify](./skills/formal-verify/SKILL.md)** — Formal verification decision ladder, workflow, and starter templates for TLA+ (`tlaplus/tlaplus`) and Lean 4 (`leanprover/lean4`).
+- **[principle-prove-it-works](./skills/principle-prove-it-works/SKILL.md)** — Verify every change against real artifacts directly; reject proxies like timestamps, caches, self-reports, or "it compiles".
+- **[principle-explain-the-number](./skills/principle-explain-the-number/SKILL.md)** — Name the limiting factor, prove the real work ran, and rule out noise before trusting or reporting any metric or speedup.
+- **[principle-sequence-verifiable-units](./skills/principle-sequence-verifiable-units/SKILL.md)** — Slice multi-step edits, migrations, and stacked PRs into small units that end in a verifiable state before starting the next.
 
 **Model-invoked**
 
-- **[prototype](./skills/prototype/SKILL.md)** — Build a throwaway prototype to answer a design question — a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/diagnosing-bugs/SKILL.md)** — Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug -> minimise -> hypothesise -> instrument -> fix -> regression-test.
-- **[research](./skills/research/SKILL.md)** — Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
 - **[tdd](./skills/tdd/SKILL.md)** — Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
-- **[domain-modeling](./skills/domain-modeling/SKILL.md)** — Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
-- **[architect](./skills/architect/SKILL.md)** — Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - **[code-review](./skills/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: Standards (does it follow the repo's coding standards, plus a Fowler smell baseline?) and Spec (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
-- **[wizard](./skills/wizard/SKILL.md)** — Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 - **[git-flow](./skills/git-flow/SKILL.md)** — Git branching, Conventional Commits formatting, and 3-Tier visual PR creation workflows.
 - **[security-audit](./skills/security-audit/SKILL.md)** — Defensive, source-first security guidance and 6-phase vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons.
-- **[blast-radius](./skills/blast-radius/SKILL.md)** — Find what a change could break beyond the diff and prove the key safety invariant by running real code.
-- **[no-comments](./skills/no-comments/SKILL.md)** — Strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions from a diff or target path before review.
 - **[typescript-best-practices](./skills/typescript-best-practices/SKILL.md)** — Enforce strict TypeScript type-system and boundary discipline (discriminated unions, branded types, `unknown` over `any`, `never` exhaustiveness, and `tsconfig`/`oxlint` gates).
 - **[repo-readiness](./skills/repo-readiness/SKILL.md)** — Deterministically audit whether a repo meets baseline engineering and AI-agent readiness (strict types, lint/format/boundaries, automated tests, E2E and `verify-<app>`, CI/CD gates, pre-commit hooks, standards, lockfile, and `.env` hygiene).
 - **[skill-router](./skills/skill-router/SKILL.md)** — Automatically classify a request and route it to the right skill or workflow chain while honoring invocation boundaries, intent restatement, script-first checks, and proof-before-done gates.
 - **[how](./skills/how/SKILL.md)** — Explain how a subsystem or runtime flow works, trace why it exists (ADRs/git history), or run an independent architecture critique pass modeled on `poteto/how`.
 - **[reframe](./skills/reframe/SKILL.md)** — Reframe fuzzy requirements with precise engineering vocabulary and sharpen modest prompts into deeper, verification-backed goals (`pstack` `reframe` + `sharpen`).
 - **[brain-memory](./skills/brain-memory/SKILL.md)** — Persistent Markdown memory vault (`brain/` + `index.md`) modeled on `poteto/brainmaxxing`, supporting recall, reflect, ruminate, and meditate with a deterministic index script.
-- **[property-testing](./skills/property-testing/SKILL.md)** — Property-based tests (`fast-check`, `Hypothesis`, Go `rapid`, Rust `proptest`) and autonomous UI exploration with `@antithesishq/bombadil`.
-- **[formal-verify](./skills/formal-verify/SKILL.md)** — Formal verification decision ladder, workflow, and starter templates for TLA+ (`tlaplus/tlaplus`) and Lean 4 (`leanprover/lean4`).
-- **[principle-prove-it-works](./skills/principle-prove-it-works/SKILL.md)** — Verify every change against real artifacts directly; reject proxies like timestamps, caches, self-reports, or "it compiles".
-- **[principle-explain-the-number](./skills/principle-explain-the-number/SKILL.md)** — Name the limiting factor, prove the real work ran, and rule out noise before trusting or reporting any metric or speedup.
-- **[principle-sequence-verifiable-units](./skills/principle-sequence-verifiable-units/SKILL.md)** — Slice multi-step edits, migrations, and stacked PRs into small units that end in a verifiable state before starting the next.
 
 ### Productivity
 
@@ -169,16 +169,15 @@ General workflow tools, not code-specific.
 
 **User-invoked**
 
-- **[grill-me](./skills/grill-me/SKILL.md)** — Relentlessly stress-test and sharpen a plan, decision, or wild idea through interview until every branch of the design tree is resolved.
 - **[teach](./skills/teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
+- **[docs](./skills/docs/SKILL.md)** — Manage codebase documentation, ADRs (Simple & Formal), RFCs, System Design Specs, and SSOT Workflows with automated validation.
+- **[writing-for-agents](./skills/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+- **[unslop](./skills/unslop/SKILL.md)** — Edit text, docs, specs, PR bodies, and commit messages to remove AI writing patterns using 24 concrete rules.
 
 **Model-invoked**
 
-- **[docs](./skills/docs/SKILL.md)** — Manage codebase documentation, ADRs (Simple & Formal), RFCs, System Design Specs, and SSOT Workflows with automated validation.
-- **[grilling](./skills/grilling/SKILL.md)** — Stress-test a plan, decision, or idea relentlessly by interview until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
+- **[grilling](./skills/grilling/SKILL.md)** — Stress-test a plan, decision, or idea relentlessly by interview until every branch of the design tree is resolved. The reusable interview primitive behind `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[dashboard-ui](./skills/dashboard-ui/SKILL.md)** — In-app UI and design system for dashboards, data tables, forms, modals, and settings screens.
-- **[writing-for-agents](./skills/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
-- **[unslop](./skills/unslop/SKILL.md)** — Edit text, docs, specs, PR bodies, and commit messages to remove AI writing patterns using 24 concrete rules.
 
 ### Guides
 

@@ -4,6 +4,7 @@ name: no-comments
 description: "Strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions from a diff or target path before review. Use before /code-review, when cleaning up AI-generated slop, or when comments excuse brittle workarounds."
 category: engineering
 status: stable
+disable-model-invocation: true
 ---
 
 # No Comments (`no-comments`)

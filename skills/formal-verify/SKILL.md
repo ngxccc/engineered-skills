@@ -4,6 +4,7 @@ name: formal-verify
 description: Model concurrent or distributed protocols in TLA+ (tlaplus/tlaplus) and prove algorithmic invariants in Lean 4 (leanprover/lean4) when tests and fuzzing cannot exhaust edge cases. Includes a strict decision ladder and starter templates.
 category: engineering
 status: stable
+disable-model-invocation: true
 ---
 
 # Formal Verify

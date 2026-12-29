@@ -4,6 +4,7 @@ name: property-testing
 description: Design and run property-based tests (fast-check, Hypothesis, Go rapid, Rust proptest) and autonomous UI exploration with Bombadil (@antithesishq/bombadil) to catch edge cases that example-based unit and E2E tests miss.
 category: engineering
 status: stable
+disable-model-invocation: true
 ---
 
 # Property Testing

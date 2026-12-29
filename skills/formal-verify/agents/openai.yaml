@@ -1,0 +1,5 @@
+interface:
+  display_name: "Formal Verify"
+  short_description: "Model protocols in TLA+ and prove invariants in Lean 4"
+policy:
+  allow_implicit_invocation: false

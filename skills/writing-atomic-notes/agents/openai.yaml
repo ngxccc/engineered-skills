@@ -1,3 +1,5 @@
 interface:
   display_name: "Writing Atomic Notes"
   short_description: "Distill insights into connected atomic notes"
+policy:
+  allow_implicit_invocation: false

@@ -4,6 +4,7 @@ name: blast-radius
 description: Find what a change could break somewhere else beyond the diff, and prove the one fact it is safe because of by running real code instead of asserting it. Use for "blast radius of X", "what could this break", reviewing a risky diff, or verifying modified shared interfaces and contracts.
 category: engineering
 status: stable
+disable-model-invocation: true
 ---
 
 # Blast Radius

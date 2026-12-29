@@ -4,6 +4,7 @@ description: "Manage technical documentation, ADRs, RFCs, System Design Specs, B
 layer: helper
 category: productivity
 status: stable
+disable-model-invocation: true
 ---
 
 # Documentation, Specs & Validation (`docs`)

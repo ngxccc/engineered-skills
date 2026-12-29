@@ -1,0 +1,5 @@
+interface:
+  display_name: "Property Testing"
+  short_description: "Property-based tests and Bombadil UI exploration"
+policy:
+  allow_implicit_invocation: false

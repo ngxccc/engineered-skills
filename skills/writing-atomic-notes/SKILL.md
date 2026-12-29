@@ -3,6 +3,7 @@ name: writing-atomic-notes
 description: Writing, distill — crystallize insights, raw material, or conversations into self-contained, densely linked atomic notes for a Second Brain or knowledge graph. Use when creating atomic notes, distilling concepts from reading, or structuring permanent notes in Obsidian, Logseq, or Markdown PKM.
 category: productivity
 status: beta
+disable-model-invocation: true
 ---
 
 # Writing Atomic Notes

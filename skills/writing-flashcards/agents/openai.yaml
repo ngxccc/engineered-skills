@@ -1,3 +1,5 @@
 interface:
   display_name: "Writing Flashcards"
   short_description: "Decompose knowledge into high-signal atomic retrieval flashcards"
+policy:
+  allow_implicit_invocation: false

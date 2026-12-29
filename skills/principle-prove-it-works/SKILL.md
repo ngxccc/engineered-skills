@@ -3,6 +3,7 @@ name: principle-prove-it-works
 description: "Verify every change by inspecting the real artifact directly (running the real path, checking output/state/diff). Reject proxies like mtimes, caches, self-reports, or 'it compiles'."
 category: engineering
 status: stable
+disable-model-invocation: true
 ---
 
 # Prove It Works

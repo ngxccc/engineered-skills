@@ -4,6 +4,7 @@ name: unslop
 description: "Edit text, docs, specs, PR bodies, and commit messages to remove AI writing patterns. Scan for the 24 slop rules and rewrite while preserving meaning and intended tone."
 category: productivity
 status: stable
+disable-model-invocation: true
 ---
 
 # Unslop

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle: Explain the Number"
+  short_description: "Rule out noise and verify limiting factors before trusting metrics"
+policy:
+  allow_implicit_invocation: false

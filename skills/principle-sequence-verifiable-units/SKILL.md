@@ -3,6 +3,7 @@ name: principle-sequence-verifiable-units
 description: "Slice multi-step edits, migrations, and stacked PRs into small units where every unit ends in a verifiable state, checked before starting the next."
 category: engineering
 status: stable
+disable-model-invocation: true
 ---
 
 # Sequence Verifiable Units

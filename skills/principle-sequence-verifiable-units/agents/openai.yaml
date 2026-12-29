@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle: Sequence Verifiable Units"
+  short_description: "Slice multi-step work into independently verified units"
+policy:
+  allow_implicit_invocation: false

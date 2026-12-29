@@ -3,6 +3,7 @@ name: writing-flashcards
 description: Flashcards, spaced repetition — design, distill, or refactor high-signal atomic retrieval flashcards based on cognitive science and the Minimum Information Principle. Use when creating Anki/Yanki flashcards, splitting bloated questions, or establishing retrieval practice decks.
 category: productivity
 status: beta
+disable-model-invocation: true
 ---
 
 # Writing Flashcards

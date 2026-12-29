@@ -55,20 +55,22 @@ function parseArgs(argv) {
   return opts;
 }
 
-function getModelInvokedSkillSet() {
-  const set = new Set();
+function getSkillSets() {
+  const all = new Set();
+  const modelInvoked = new Set();
   const dir = join(root, "skills");
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
     const p = join(dir, entry.name, "SKILL.md");
     if (!existsSync(p)) continue;
+    all.add(entry.name);
     const txt = readFileSync(p, "utf8");
     const m = txt.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if (!m) continue;
     const dmi = /^disable-model-invocation:\s*true\b/m.test(m[1]);
-    if (!dmi) set.add(entry.name);
+    if (!dmi) modelInvoked.add(entry.name);
   }
-  return set;
+  return { all, modelInvoked };
 }
 
 function readActivatedSkills(conversationId) {
@@ -103,20 +105,16 @@ function readActivatedSkills(conversationId) {
 
 const opts = parseArgs(process.argv.slice(2));
 const spec = JSON.parse(readFileSync(opts.casesFile, "utf8"));
-const modelInvoked = getModelInvokedSkillSet();
+const { all: allSkills, modelInvoked } = getSkillSets();
 
 const validationErrors = [];
 for (const c of spec.cases) {
-  if (c.expected && !modelInvoked.has(c.expected)) {
-    validationErrors.push(
-      `Case ${c.id}: expected skill '${c.expected}' is missing or disable-model-invocation: true`,
-    );
+  if (c.expected && !allSkills.has(c.expected)) {
+    validationErrors.push(`Case ${c.id}: expected skill '${c.expected}' does not exist`);
   }
   for (const f of c.forbidden || []) {
-    if (!modelInvoked.has(f)) {
-      validationErrors.push(
-        `Case ${c.id}: forbidden skill '${f}' is missing or disable-model-invocation: true`,
-      );
+    if (!allSkills.has(f)) {
+      validationErrors.push(`Case ${c.id}: forbidden skill '${f}' does not exist`);
     }
   }
 }
@@ -137,7 +135,7 @@ if (!opts.run) {
     for (const e of validationErrors) console.error(`  - ${e}`);
     process.exit(1);
   }
-  console.log("Validate: OK (all expected/forbidden skills exist and are model-invoked)");
+  console.log("Validate: OK (all expected/forbidden skills exist; model-invoked or routed leaf)");
   console.log("Run live: bun run bench-triggers -- --run --model gemini-helium-medium --limit 4");
   process.exit(0);
 }

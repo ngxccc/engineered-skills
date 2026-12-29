@@ -138,9 +138,9 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  full       all available skills in repository")
 	fmt.Fprintln(w, "\nExamples:")
 	fmt.Fprintln(w, "  engineered-cli --global --target claude --profile core --yes  (Install core profile to Claude)")
-	fmt.Fprintln(w, "  engineered-cli enable --global claude grill-me               (Enable skill for Claude globally)")
-	fmt.Fprintln(w, "  engineered-cli enable --global omp grill-me                  (Enable skill for OMP globally)")
-	fmt.Fprintln(w, "  engineered-cli enable --global all grill-me                  (Enable skill for all globally)")
+	fmt.Fprintln(w, "  engineered-cli enable --global claude grilling               (Enable skill for Claude globally)")
+	fmt.Fprintln(w, "  engineered-cli enable --global omp grilling                  (Enable skill for OMP globally)")
+	fmt.Fprintln(w, "  engineered-cli enable --global all grilling                  (Enable skill for all globally)")
 	fmt.Fprintln(w, "  engineered-cli enable dashboard-ui            (Enable skill in current repo)")
 	fmt.Fprintln(w, "  engineered-cli disable dashboard-ui           (Disable skill in current repo)")
 	fmt.Fprintln(w, "  engineered-cli status                         (Check current active skills)")
@@ -162,9 +162,9 @@ func handleSubcommand(subcmd string, isGlobal bool, globalTargets []string, kitP
 				fmt.Fprintf(stdout, "Dependencies are automatically resolved (e.g. 'implement' auto-enables 'tdd', 'code-review', 'git-flow').\n\n")
 				fmt.Fprintln(stdout, "Examples:")
 				fmt.Fprintln(stdout, "  engineered-cli enable dashboard-ui")
-				fmt.Fprintln(stdout, "  engineered-cli enable --global claude grill-me")
-				fmt.Fprintln(stdout, "  engineered-cli enable --global omp grill-me")
-				fmt.Fprintln(stdout, "  engineered-cli enable --global all grill-me")
+				fmt.Fprintln(stdout, "  engineered-cli enable --global claude grilling")
+				fmt.Fprintln(stdout, "  engineered-cli enable --global omp grilling")
+				fmt.Fprintln(stdout, "  engineered-cli enable --global all grilling")
 				return true, nil
 			}
 		}

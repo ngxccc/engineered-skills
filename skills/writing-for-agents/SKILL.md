@@ -3,6 +3,7 @@ name: writing-for-agents
 description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
 category: productivity
 status: stable
+disable-model-invocation: true
 ---
 
 # Writing for Agents
