@@ -1,4 +1,4 @@
-# Security & Cryptography Standards
+# Security
 
 ## 1. Password Hashing (Scrypt)
 
@@ -19,7 +19,7 @@ return timingSafeEqual(derivedKey, keyBuffer);
 
 ---
 
-## 3. JWT & Refresh Token Lifecycle
+## 3. Token Lifecycle (JWT)
 
 - **Access Token**: 15-minute TTL, stateless, stored in client memory.
 - **Refresh Token**: 7-day TTL, stored in DB as SHA-256 hash.
@@ -35,7 +35,7 @@ return timingSafeEqual(derivedKey, keyBuffer);
 
 ---
 
-## 5. Anti-Replay & Anti-Enumeration
+## 5. Anti-Enumeration
 
 - **Webhook HMAC**: Verify raw body signature via provider checksum key.
 - **Anti-Replay Window**: Reject webhook timestamps older than 5 minutes.

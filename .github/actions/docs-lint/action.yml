@@ -1,0 +1,20 @@
+name: "Docs Lint"
+description: "Fail CI when GitHub templates, workflows, or engineering standards use compound labels or headings joined with 'and' or '&'."
+inputs:
+  paths:
+    description: "Comma-separated repo-relative files or directories to lint"
+    required: false
+    default: ".github,docs/standards,AGENTS.md,CLAUDE.md,GLOSSARY.md"
+  working-directory:
+    description: "Repository root directory to scan"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Run docs-lint
+      shell: bash
+      env:
+        DOCSLINT_PATHS: ${{ inputs.paths }}
+        DOCSLINT_ROOT: ${{ inputs.working-directory }}
+      run: node "${{ github.action_path }}/lint.mjs"

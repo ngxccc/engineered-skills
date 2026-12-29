@@ -1,8 +1,8 @@
-# API Design & Error Handling Standards
+# API Contracts
 
-## 1. RESTful URL & Route Naming Conventions
+## 1. RESTful Route Naming
 
-- **Resource-Oriented & Plural Nouns**: Routes MUST use plural nouns in lowercase `kebab-case` (`/api/v1/movies`, `/api/v1/cinemas/:cinemaId/halls`).
+- **Resource-Oriented Plural Nouns**: Routes MUST use plural nouns in lowercase `kebab-case` (`/api/v1/movies`, `/api/v1/cinemas/:cinemaId/halls`).
 - **Command vs Query Distinction**:
   - State retrieval (Safe, Idempotent): `GET /api/v1/shows/:id`
   - Resource creation: `POST /api/v1/shows`

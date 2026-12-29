@@ -34,6 +34,14 @@ jobs:
       - name: Lint JS/MJS scripts
         run: npm run lint
 
+      - name: Test docs-lint action
+        run: node --test .github/actions/docs-lint/lint.test.mjs
+
+      - name: Run docs-lint on setup-repo templates
+        uses: ./.github/actions/docs-lint
+        with:
+          paths: skills/setup-repo/references,skills/setup-repo/SKILL.md
+
   go:
     name: Go vet and test
     runs-on: ubuntu-latest

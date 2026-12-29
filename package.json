@@ -13,7 +13,7 @@
     "check-skills": "node scripts/check-skills.mjs",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "lint": "oxlint scripts skills"
+    "lint": "oxlint scripts skills .github/actions"
   },
   "devDependencies": {
     "oxfmt": "^0.80.0",

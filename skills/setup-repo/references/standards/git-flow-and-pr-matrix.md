@@ -1,4 +1,4 @@
-# Git Flow & Pull Request Standards
+# Git Flow
 
 ## 1. Branch Naming Conventions
 
@@ -28,7 +28,7 @@
 
 ---
 
-## 4. Human Audit & Verification Protocol
+## 4. Human Audit Protocol
 
 1. **Inspection & Proposal Only**: When committing, check `git status` / `git diff`, propose atomic commit slicing plan, and display formatted Conventional Commit messages. All commit descriptions or detail bodies MUST use concise bullet points (`- ...`) instead of long paragraphs.
 2. **Sequence Verifiable Units**: Break multi-step sweeps or migrations into small units that each end in a passing check before starting the next, and order commits/PRs so the sequence proves itself.
