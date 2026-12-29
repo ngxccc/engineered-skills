@@ -105,7 +105,6 @@ function runLayer1(opts) {
     ".oxlintrc.json",
     "oxlint.json",
     "scripts/check-skills.mjs",
-    "scripts/check-frontmatter.mjs",
   ]);
   rows.push({
     check: "repo-readiness",

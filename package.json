@@ -9,14 +9,13 @@
   },
   "scripts": {
     "release": "bun scripts/release.mjs",
-    "check-frontmatter": "bun scripts/check-frontmatter.mjs",
     "check-skills": "bun scripts/check-skills.mjs",
     "telemetry": "bun scripts/telemetry-report.mjs",
     "bench-roi": "bun scripts/bench-roi.mjs",
     "bench-triggers": "bun scripts/bench-triggers.mjs",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "lint": "oxlint scripts skills .github/actions"
+    "lint": "oxlint scripts skills hooks .github/actions"
   },
   "devDependencies": {
     "oxfmt": "^0.80.0",

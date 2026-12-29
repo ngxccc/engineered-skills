@@ -55,4 +55,4 @@ Graduate trust in four steps before attaching a recurring schedule: **1. Watch**
 ## Done when
 
 - Every rule is one concrete action or checkable criterion, with no prose bloat or duplicated environment facts.
-- `bun run check-skills` (and `check-frontmatter`) passes.
+- `bun run check-skills` passes.

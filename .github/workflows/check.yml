@@ -24,9 +24,6 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Check frontmatter
-        run: bun run check-frontmatter
-
       - name: Lint skills structure and links
         run: bun run check-skills
 
@@ -35,6 +32,9 @@ jobs:
 
       - name: Test docs-lint action
         run: node --test .github/actions/docs-lint/lint.test.mjs
+
+      - name: Test security-audit validators
+        run: node --test skills/security-audit/*.test.cjs
 
       - name: Run docs-lint on setup-repo templates
         uses: ./.github/actions/docs-lint
