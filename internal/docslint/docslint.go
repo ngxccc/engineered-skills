@@ -39,6 +39,21 @@ var yamlStructuralKeys = map[string]bool{
 	"env":   true,
 }
 
+var skipDirs = map[string]bool{
+	".git":         true,
+	"node_modules": true,
+	"vendor":       true,
+	"dist":         true,
+	"bin":          true,
+	"target":       true,
+	".next":        true,
+	".worktrees":   true,
+	".turbo":       true,
+	".cache":       true,
+	"build":        true,
+	"coverage":     true,
+}
+
 // Violation represents a compound heading, label, or template field joined with 'and' or '&'.
 type Violation struct {
 	File string
@@ -182,6 +197,9 @@ func LintRoot(rootDir string, paths []string) ([]Violation, error) {
 				return werr
 			}
 			if d.IsDir() {
+				if p != target && skipDirs[d.Name()] {
+					return filepath.SkipDir
+				}
 				return nil
 			}
 			ext := strings.ToLower(filepath.Ext(p))
