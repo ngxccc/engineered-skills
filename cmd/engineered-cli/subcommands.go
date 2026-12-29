@@ -129,7 +129,7 @@ func printUsage(w io.Writer) {
 	fmt.Fprintln(w, "  agents     Agent / Codex (~/.agents/skills or .agents/skills)")
 	fmt.Fprintln(w, "  all        All harnesses")
 	fmt.Fprintln(w, "\nPreset Profiles (--profile):")
-	fmt.Fprintln(w, "  core       ask-skills, git-flow, diagnosing-bugs, tdd")
+	fmt.Fprintln(w, "  core       ask-skills, skill-router, git-flow, diagnosing-bugs, tdd")
 	fmt.Fprintln(w, "  plan       grill-with-docs, architect, to-spec, to-tickets")
 	fmt.Fprintln(w, "  build      implement, architect, no-comments")
 	fmt.Fprintln(w, "  verify     create-verification-skill, maintain-verification-skill, qa-audit, benchmark-checklist")

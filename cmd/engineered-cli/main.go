@@ -62,8 +62,8 @@ func run(args []string, stdout, stderr io.Writer) error {
 	copyModeFlag := fs.Bool("copy", false, "Use Copy Mode (physical directories instead of symlinks)")
 	globalFlag := fs.Bool("global", false, "Install to global user harness directories (~/.claude, ~/.omp, ~/.agents)")
 	fs.BoolVar(globalFlag, "g", false, "Install to global user harness directories")
-	profileOpt := fs.String("profile", "", "Preset skill bundle: core, frontend, writing, full")
-	fs.StringVar(profileOpt, "p", "", "Preset skill bundle: core, frontend, writing, full")
+	profileOpt := fs.String("profile", "", "Preset skill bundle: core, plan, build, verify, frontend, writing, full")
+	fs.StringVar(profileOpt, "p", "", "Preset skill bundle: core, plan, build, verify, frontend, writing, full")
 	kitPathOpt := fs.String("kit-path", "", "Local kit repository path")
 	targetsOpt := fs.String("targets", "", "Comma-separated target layers")
 	targetOpt := fs.String("target", "", "Global target harness: claude, omp, agents, all")
@@ -153,7 +153,7 @@ func run(args []string, stdout, stderr io.Writer) error {
 	if *profileOpt != "" {
 		pSkills, ok := config.GetProfileSkills(*profileOpt, discoveredSkills)
 		if !ok {
-			return fmt.Errorf("unknown profile '%s'. Available profiles: core, frontend, writing, full", *profileOpt)
+			return fmt.Errorf("unknown profile '%s'. Available profiles: core, plan, build, verify, frontend, writing, full", *profileOpt)
 		}
 		selectedSkills = pSkills
 	}

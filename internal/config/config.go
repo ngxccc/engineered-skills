@@ -137,6 +137,10 @@ var skillGroupMap = map[string]string{
 	"writing-flashcards":            "Writing",
 	"writing-atomic-notes":          "Writing",
 	"unslop":                        "Writing",
+	"retro":                         "Verify",
+	"wizard":                        "Build",
+	"teach":                         "Core",
+	"i-have-adhd":                   "Core",
 }
 
 // SkillTreeGroup returns the workflow group name for a skill in the interactive tree.

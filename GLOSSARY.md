@@ -1,6 +1,6 @@
 # Engineered Skills Skills
 
-A collection of agent skills (slash commands and behaviors) loaded by Claude Code. Skills are organized into buckets and consumed by per-repo configuration emitted by `/setup-skills`.
+A collection of agent skills (slash commands and behaviors) for AI coding agents (`agy`, Claude Code, Cursor, OMP). Skills live in a flat `skills/<name>/SKILL.md` layout and are installed as plugins or per-repo configuration emitted by `/setup-repo`.
 
 ## Language
 

@@ -135,7 +135,8 @@ func TestSkillTreeGroup(t *testing.T) {
 		"principle-build-the-lever": "Principles",
 		"dashboard-ui":              "Frontend",
 		"unslop":                    "Writing",
-		"wizard":                    "Other",
+		"wizard":                    "Build",
+		"unmapped-skill":            "Other",
 	}
 	for skill, want := range cases {
 		if got := SkillTreeGroup(skill); got != want {
