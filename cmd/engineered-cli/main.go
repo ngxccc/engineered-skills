@@ -30,6 +30,9 @@ func run(args []string, stdout, stderr io.Writer) error {
 	if len(args) > 0 && args[0] == "docs-lint" {
 		return runDocsLint(args[1:], stdout, stderr)
 	}
+	if len(args) > 0 && args[0] == "init" {
+		return runInit(args[1:], stdout, stderr)
+	}
 	if len(args) > 0 {
 		subcmd, isGlobal, globalTargets, kitPath, installMode, cmdArgs := parseSubcommand(args)
 		if subcmd != "" {
