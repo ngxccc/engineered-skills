@@ -1,0 +1,27 @@
+{
+  "description": "Engineered Skills lifecycle hooks: inject compact router/brain context at session start and rebuild brain/index.md on edits inside brain/.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/post-brain-edit.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

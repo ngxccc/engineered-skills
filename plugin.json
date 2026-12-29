@@ -1,0 +1,9 @@
+{
+  "name": "engineered-skills",
+  "version": "1.0.0",
+  "description": "Composable engineering skills, deterministic readiness/audit scripts, persistent brain memory, and auto-routing hooks for AI coding agents.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/engineered-skills/skills"
+  }
+}
