@@ -1,0 +1,46 @@
+{
+  "joinerCases": [
+    { "text": "Reproduction & Environment", "expected": true },
+    { "text": "Reproduction and Environment", "expected": true },
+    { "text": "OS and Go version", "expected": true },
+    { "text": "Lint, Test, and Build", "expected": true },
+    { "text": "Reproduction", "expected": false },
+    { "text": "Standards", "expected": false },
+    { "text": "Expand-Contract", "expected": false },
+    { "text": "Run `make fmt-check && make lint`", "expected": false }
+  ],
+  "contentCases": [
+    {
+      "name": "yaml compound labels, headings, and template fields",
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "content": "name: \"Lint, Test & Build\"\nbody:\n  - type: textarea\n    attributes:\n      label: Reproduction and Environment\n      value: |\n        ### Environment & Error Codes\n        - OS and Go version:\n        - OS:\n",
+      "expected": [
+        { "line": 1, "kind": "yaml name" },
+        { "line": 5, "kind": "yaml label" },
+        { "line": 7, "kind": "template heading" },
+        { "line": 8, "kind": "template field" }
+      ]
+    },
+    {
+      "name": "markdown compound headings and bold labels ignoring code fences",
+      "path": "docs/standards/api.md",
+      "content": "# API Design and Error Handling\n\n- **Issue tracking & tickets** -> docs/standards/issue-tracker.md\n- Normal prose with `make fmt-check && make lint` and tests.\n```markdown\n# Ignored & Fenced Heading\n```\n",
+      "expected": [
+        { "line": 1, "kind": "markdown heading" },
+        { "line": 3, "kind": "markdown label" }
+      ]
+    },
+    {
+      "name": "clean split yaml template",
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "content": "name: \"Verify\"\nbody:\n  - type: textarea\n    attributes:\n      label: Reproduction\n      value: |\n        - OS:\n        - Go version:\n",
+      "expected": []
+    },
+    {
+      "name": "clean split markdown headings and labels",
+      "path": "AGENTS.md",
+      "content": "# API Contracts\n\n- **Issue Tracking** -> docs/standards/issue-tracker.md\n",
+      "expected": []
+    }
+  ]
+}

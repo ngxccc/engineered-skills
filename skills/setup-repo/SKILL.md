@@ -81,7 +81,7 @@ Prose standards sit at the bottom of the trust hierarchy, agents ignore them whe
 1. **Ban nuance-heavy APIs in product code**, restrict error-prone primitives (e.g., `useEffect`, raw timers like `setTimeout`, direct `process.env` reads) to dedicated core/framework modules via linter rules (`no-restricted-imports`, `no-restricted-syntax`), with error messages naming the exact wrapper/helper to use instead.
 2. **Enforce layer boundaries**, configure import-boundary rules (e.g., `eslint-plugin-boundaries`, `dependency-cruiser`, `import-linter`) so cross-layer imports (renderer ↔ main, domain ↔ infra) fail at lint/CI time.
 3. **Comment & suppression hygiene**, configure lint rules to reject bare `TODO`/`FIXME` without a ticket ID and flag unapproved inline suppressions (`eslint-disable`, `@ts-ignore`).
-4. **Docs lint (single-concept labels/headings)**, wire the reusable Composite Action `uses: ngxccc/engineered-skills/.github/actions/docs-lint@main` into `.github/workflows/ci.yml` so GitHub templates, workflows, and `docs/standards/` never bundle two concepts with `and`/`&`.
+4. **Docs lint (single-concept labels/headings)**, wire the reusable Composite Action `uses: ngxccc/engineered-skills/.github/actions/docs-lint@main` into `.github/workflows/ci.yml` (and use `engineered-cli docs-lint` locally) so GitHub templates, workflows, and `docs/standards/` never bundle two concepts with `and`/`&`.
 5. **Pre-commit / CI gate**, if no hook or CI job runs typecheck + lint + tests, scaffold one now.
 
 Record each active check in a `Rule → Enforcer` table in `docs/standards/code-review.md` so reviewers skip what tooling already enforces.
