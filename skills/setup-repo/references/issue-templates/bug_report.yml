@@ -18,10 +18,10 @@ body:
     validations:
       required: true
   - type: textarea
-    id: context
+    id: reproduction
     attributes:
-      label: Context
-      description: "Observed buggy behavior, reproduction steps, error codes, and environment."
+      label: Reproduction
+      description: "Observed buggy behavior and minimal steps to reproduce."
       value: |
         ### Observed Behavior
 
@@ -29,12 +29,19 @@ body:
         1. 
         2. 
         3. 
-
-        ### Environment & Error Codes
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: "Runtime surface, version, and error details."
+      value: |
         - Surface: API / UI / CLI
         - Environment: local / staging / production
-        - Version or commit:
-        - Request ID / error code:
+        - Version / commit:
+        - Request ID:
+        - Error code:
     validations:
       required: true
   - type: textarea
@@ -73,7 +80,7 @@ body:
   - type: checkboxes
     id: secrets
     attributes:
-      label: Compliance & Secret Redaction Check
+      label: Secret Redaction
       options:
         - label: "I confirm that no secrets, credentials, or unredacted PII are included."
           required: true

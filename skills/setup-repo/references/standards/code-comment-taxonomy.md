@@ -1,4 +1,4 @@
-# Code Comment Taxonomy & Standards
+# Code Comment Taxonomy
 
 ## Core Philosophy
 
@@ -9,14 +9,14 @@
 
 ## The 3 Allowed Exceptions (~1%)
 
-- **Tier 1 (Public APIs & Contracts)**: TSDoc / JSDoc (`/** ... */`) on exported modules/helpers specifying invariants that types alone cannot express.
+- **Tier 1 (Public APIs)**: TSDoc / JSDoc (`/** ... */`) on exported modules/helpers specifying invariants that types alone cannot express.
 - **Tier 2 (Verified Load-Bearing Constraints)**: Concise English sentence explaining a non-obvious external constraint or invariant (with proof or issue link), never an excuse for a workaround.
 - **Tier 3 (Tracked Debt)**: `// TODO(ticket-id):` comments naming an actual issue or condition.
 - **Everything else (Prohibited)**: Echoing code, narrative "what/how" comments, excusing poor naming/hacks, dead commented code, changelog tags, or non-English comments. Run `/no-comments` before review to strip these.
 
 ---
 
-### Tier 1: TSDoc / JSDoc (`/** ... */`) — Public & Shared APIs
+### Tier 1: TSDoc / JSDoc (`/** ... */`) — Public APIs
 
 **Scope**: Exported utilities (`utils/`), shared test helpers (`test/helpers/`, `test/factories/`, `test/mothers/`), custom decorators, pipes, guards, and complex domain service methods.
 

@@ -1,4 +1,4 @@
-# Database & Migration Standards
+# Database
 
 ## 1. Schema Conventions
 
@@ -9,7 +9,7 @@
 
 ---
 
-## 2. Indexing Strategy & Performance Rules
+## 2. Indexing Strategy
 
 - **B-Tree Index**: Standard equality and range lookups (`id`, `email`, `user_id`).
 - **Composite Index**: Place high-cardinality columns first (`(hall_id, start_time)`).
@@ -25,14 +25,14 @@
 
 ---
 
-## 4. Transaction Boundaries & Concurrency Safety
+## 4. Transaction Boundaries
 
 - **Atomic Consistency**: Combine interdependent mutations in a single `db.transaction(async (tx) => { ... })`.
 - **Short-Lived**: Never perform external HTTP requests or heavy hashing inside an active DB transaction.
 
 ---
 
-## 5. Zero-Downtime Migration Policy (Expand & Contract)
+## 5. Zero-Downtime Migrations (Expand-Contract)
 
 1. **Step 1 (Expand)**: Add nullable columns or tables. Deploy code writing to both old and new columns.
 2. **Step 2 (Backfill)**: Run background migration to populate existing records.

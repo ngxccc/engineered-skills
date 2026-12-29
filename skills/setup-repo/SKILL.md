@@ -11,7 +11,7 @@ status: stable
 
 Scaffold the per-repo configuration that the engineering skills assume:
 
-- **Issue tracker & triage**: where issues live and their triage label vocabulary
+- **Issue tracker**: where issues live and their triage label vocabulary
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and consumer rules for reading them
 - **Engineering standards**: interactive 7-pillar SSOT under `docs/standards/` (Comments, API, Database, Concurrency, Testing, Security, Git Flow)
 
@@ -32,7 +32,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.)
 - Monorepo signals, `pnpm-workspace.yaml`, `workspaces` in `package.json`, or populated `packages/*`.
 
-### 2. Present findings and ask
+### 2. Present findings
 
 Summarise what's present and what's missing. Then take the sections in order, one section, one answer, then the next.
 
@@ -81,11 +81,12 @@ Prose standards sit at the bottom of the trust hierarchy, agents ignore them whe
 1. **Ban nuance-heavy APIs in product code**, restrict error-prone primitives (e.g., `useEffect`, raw timers like `setTimeout`, direct `process.env` reads) to dedicated core/framework modules via linter rules (`no-restricted-imports`, `no-restricted-syntax`), with error messages naming the exact wrapper/helper to use instead.
 2. **Enforce layer boundaries**, configure import-boundary rules (e.g., `eslint-plugin-boundaries`, `dependency-cruiser`, `import-linter`) so cross-layer imports (renderer ↔ main, domain ↔ infra) fail at lint/CI time.
 3. **Comment & suppression hygiene**, configure lint rules to reject bare `TODO`/`FIXME` without a ticket ID and flag unapproved inline suppressions (`eslint-disable`, `@ts-ignore`).
-4. **Pre-commit / CI gate**, if no hook or CI job runs typecheck + lint + tests, scaffold one now.
+4. **Docs lint (single-concept labels/headings)**, wire the reusable Composite Action `uses: ngxccc/engineered-skills/.github/actions/docs-lint@main` into `.github/workflows/ci.yml` so GitHub templates, workflows, and `docs/standards/` never bundle two concepts with `and`/`&`.
+5. **Pre-commit / CI gate**, if no hook or CI job runs typecheck + lint + tests, scaffold one now.
 
 Record each active check in a `Rule → Enforcer` table in `docs/standards/code-review.md` so reviewers skip what tooling already enforces.
 
-### 3. Confirm and edit
+### 3. Confirm
 
 Show the user a draft of the `## Engineering Standards` block to add to `AGENTS.md` / `CLAUDE.md` and the contents of `docs/standards/*.md`. Let them edit before writing.
 
@@ -100,16 +101,16 @@ Update the `## Engineering Standards` block in-place using sharp context pointer
 
 MUST read the corresponding standard file under `docs/standards/` before modifying related code or tests:
 
-- **Issue tracking & tickets** → `docs/standards/issue-tracker.md`
-- **Domain glossary & ADRs** → `docs/standards/domain-docs.md`
-- **Comments & docstrings** → `docs/standards/code-comment-taxonomy.md`
-- **Routes, DTOs, and error responses** → `docs/standards/api-design-and-error-handling.md`
-- **Schemas, queries, and migrations** → `docs/standards/database-and-migrations.md`
-- **Locks, race conditions, and transactions** → `docs/standards/concurrency-and-locking.md`
-- **Tests, factories, and fixtures** → `docs/standards/testing-and-fixtures.md`
-- **Auth, hashing, and sanitization** → `docs/standards/security-and-cryptography.md`
-- **Branches, commits, and PRs** → `docs/standards/git-flow-and-pr-matrix.md`
-- **Reviewing a branch, diff, or PR** → `docs/standards/code-review.md`
+- **Issue Tracking** → `docs/standards/issue-tracker.md`
+- **Domain Docs** → `docs/standards/domain-docs.md`
+- **Code Comments** → `docs/standards/code-comment-taxonomy.md`
+- **API Contracts** → `docs/standards/api-design-and-error-handling.md`
+- **Database** → `docs/standards/database-and-migrations.md`
+- **Concurrency** → `docs/standards/concurrency-and-locking.md`
+- **Testing** → `docs/standards/testing-and-fixtures.md`
+- **Security** → `docs/standards/security-and-cryptography.md`
+- **Git Flow** → `docs/standards/git-flow-and-pr-matrix.md`
+- **Code Review** → `docs/standards/code-review.md`
 ```
 
 Scaffold all standard files into `docs/standards/` using the seed templates in `references/`:
@@ -130,7 +131,7 @@ Scaffold all standard files into `docs/standards/` using the seed templates in `
 
 Format requirement: high density, decision tables, code snippets, sharp context pointers. No narrative fluff, no redundant parentheses, zero tutorial prose.
 
-### 5. Verify & Done
+### 5. Verify
 
 Run the verification script from this skill's directory against the repo root to ensure no required standard file or `AGENTS.md` pointer was skipped:
 

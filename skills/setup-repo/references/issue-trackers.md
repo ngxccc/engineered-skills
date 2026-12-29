@@ -31,7 +31,7 @@ GitHub shares one number space across issues and PRs, so a bare `#42` may be eit
 
 ### Repository Label Taxonomy
 
-#### A. Status & Lifecycle (Pragmatic & Automated)
+#### A. Lifecycle (Automated)
 
 Issue lifecycle is automated natively via Pull Requests (`Fixes #<id>`) and GitHub Projects. The repository eliminates manual status shuffling (`in-progress`, `needs-review`, `approved`, `triage`) to avoid administrative overhead and state desynchronization, retaining only actionable exception labels:
 
@@ -131,7 +131,7 @@ Issues and specs live as GitLab issues. Use the `glab` CLI for all operations.
 - **Map**: Single issue labeled `wayfinder:map`.
 - **Child ticket**: `Part of #<map>` in description with label `wayfinder:<type>`.
 - **Blocking**: `/blocked_by #<blocker>` quick action note.
-- **Claim & Resolve**: `glab issue update <n> --assignee @me` $\rightarrow$ close and link in map Decisions.
+- **Claiming**: `glab issue update <n> --assignee @me` $\rightarrow$ close and link in map Decisions.
 
 ---
 
@@ -144,7 +144,7 @@ Issues and specs live as markdown files in `.scratch/`.
 - **Feature directory**: `.scratch/<feature-slug>/`
 - **Spec**: `.scratch/<feature-slug>/spec.md`
 - **Tickets**: `.scratch/<feature-slug>/issues/<NN>-<slug>.md` (numbered from `01`).
-- **Status & Comments**: `Status:` line at top; conversation under `## Comments`.
+- **Updates**: `Status:` line at top; conversation under `## Comments`.
 
 ### Wayfinding Operations (`/wayfinder`)
 

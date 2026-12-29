@@ -29,7 +29,7 @@ If your output contradicts an existing ADR, surface it explicitly rather than si
 
 ---
 
-## Domain Invariant Taxonomy & Traceability (`INV-N`)
+## Domain Invariants (`INV-N`)
 
 ### A. Module-Scoped Invariant Matrix
 

@@ -1,4 +1,4 @@
-# Concurrency & Locking Standards
+# Concurrency
 
 ## 1. Locking Tier Decision Matrix
 
@@ -18,7 +18,7 @@ When locking multiple resources simultaneously (e.g. 5 seats in 1 order):
 
 ---
 
-## 3. Redlock Configuration & Safety Protocols
+## 3. Redlock Safety Protocols
 
 - **Key Pattern**: `lock:<domain>:<resourceId>` (e.g. `lock:show_seats:${showId}`).
 - **TTL Formula**: $\text{TTL} = \text{Max Expected Execution Time} + \text{Clock Drift Buffer (500ms)}$.
@@ -33,7 +33,7 @@ When locking multiple resources simultaneously (e.g. 5 seats in 1 order):
 
 ---
 
-## 5. Idempotency & Shared-State Isolation
+## 5. Shared-State Isolation
 
 - **Idempotent Operations**: Commands, lifecycle steps, and retry loops amid crashes or duplicate deliveries MUST converge to the same end state.
 - **Separate Before Serializing**: When concurrent actors contend on the same file, branch, key, or object, eliminate or partition the shared state first before reaching for locks.
