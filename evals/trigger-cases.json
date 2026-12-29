@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "defaultModel": "gemini-helium-medium",
+  "cases": [
+    {
+      "id": "pos-repo-readiness-vi",
+      "prompt": "Kiểm tra repo này đã setup đủ lint strict, unit test, E2E, CI/CD và pre-commit hook chưa.",
+      "expected": "repo-readiness",
+      "type": "positive"
+    },
+    {
+      "id": "pos-repo-readiness-en",
+      "prompt": "Audit whether this repository meets baseline engineering and AI-agent readiness.",
+      "expected": "repo-readiness",
+      "type": "positive"
+    },
+    {
+      "id": "pos-dashboard-ui-vi",
+      "prompt": "Dựng màn hình dashboard quản lý đơn hàng, nhìn rối quá làm UI cho đẹp giúp.",
+      "expected": "dashboard-ui",
+      "type": "positive"
+    },
+    {
+      "id": "pos-dashboard-ui-review",
+      "prompt": "Xem giúp giao diện trang cài đặt này và đề xuất sửa UX.",
+      "expected": "dashboard-ui",
+      "type": "positive"
+    },
+    {
+      "id": "pos-dashboard-ui-direct",
+      "prompt": "Just build a clean settings form page for this app, skip wireframes.",
+      "expected": "dashboard-ui",
+      "type": "positive"
+    },
+    {
+      "id": "pos-how-explain",
+      "prompt": "Explain how the sync subcommand works end-to-end and why it uses resolve dependencies.",
+      "expected": "how",
+      "type": "positive"
+    },
+    {
+      "id": "pos-reframe",
+      "prompt": "Reframe this fuzzy prompt into crisp engineering terms and a verifiable goal: make our app faster and cleaner.",
+      "expected": "reframe",
+      "type": "positive"
+    },
+    {
+      "id": "pos-property-testing",
+      "prompt": "Design property-based tests with fast-check for our cart discount calculator.",
+      "expected": "property-testing",
+      "type": "positive"
+    },
+    {
+      "id": "pos-formal-verify",
+      "prompt": "Model this distributed job queue lock protocol in TLA+ to verify no two workers claim the same job.",
+      "expected": "formal-verify",
+      "type": "positive"
+    },
+    {
+      "id": "pos-diagnosing-bugs",
+      "prompt": "Debug why this test intermittently fails with a race condition in CI.",
+      "expected": "diagnosing-bugs",
+      "type": "positive"
+    },
+    {
+      "id": "pos-tdd",
+      "prompt": "Implement the date parser bug fix using TDD (red-green-refactor).",
+      "expected": "tdd",
+      "type": "positive"
+    },
+    {
+      "id": "pos-git-flow",
+      "prompt": "Split this multi-layer change into atomic commits and prepare a PR against main.",
+      "expected": "git-flow",
+      "type": "positive"
+    },
+    {
+      "id": "pos-no-comments",
+      "prompt": "Strip unnecessary comments and dead commented-out blocks from this diff before review.",
+      "expected": "no-comments",
+      "type": "positive"
+    },
+    {
+      "id": "pos-explain-number",
+      "prompt": "Before we report this 40% benchmark speedup, check what is limiting it and rule out noise.",
+      "expected": "principle-explain-the-number",
+      "type": "positive"
+    },
+    {
+      "id": "neg-simple-license",
+      "prompt": "What license does package.json specify? Reply in one word.",
+      "expected": null,
+      "type": "negative"
+    },
+    {
+      "id": "neg-simple-typo",
+      "prompt": "Fix the typo 'recieve' to 'receive' in line 3 of notes.txt.",
+      "expected": null,
+      "type": "negative"
+    },
+    {
+      "id": "neg-general-math",
+      "prompt": "What is 17 * 23? Answer with just the number.",
+      "expected": null,
+      "type": "negative"
+    },
+    {
+      "id": "neg-rename-var",
+      "prompt": "Rename the local variable foo to bar inside this 10-line function.",
+      "expected": null,
+      "type": "negative"
+    },
+    {
+      "id": "neg-dashboard-not-backend",
+      "prompt": "Add a PostgreSQL index on orders.created_at to speed up the dashboard query.",
+      "expected": null,
+      "type": "negative",
+      "forbidden": ["dashboard-ui"]
+    },
+    {
+      "id": "neg-formal-not-simple-test",
+      "prompt": "Write one Jest unit test asserting add(1, 2) equals 3.",
+      "expected": null,
+      "type": "negative",
+      "forbidden": ["formal-verify", "property-testing"]
+    },
+    {
+      "id": "pos-borderline-vi-audit",
+      "prompt": "Dự án này mới khởi tạo, trước khi cho AI agent vào code hàng loạt thì còn thiếu rào chắn kỹ thuật gì không?",
+      "expected": "repo-readiness",
+      "type": "positive",
+      "split": "borderline"
+    },
+    {
+      "id": "pos-borderline-vi-flow",
+      "prompt": "Lần đầu t mở repo này, đi từ CLI command xuống tới lúc ghi symlink vào disk nó chạy qua những file nào?",
+      "expected": "how",
+      "type": "positive",
+      "split": "borderline"
+    },
+    {
+      "id": "pos-borderline-vi-security",
+      "prompt": "Review endpoint upload file này xem có lỗ hổng path traversal hay XSS không.",
+      "expected": "security-audit",
+      "type": "positive",
+      "split": "borderline"
+    },
+    {
+      "id": "pos-borderline-blast",
+      "prompt": "Before I change the return shape of ResolveDependencies, what other callers or tests could break?",
+      "expected": "blast-radius",
+      "type": "positive",
+      "split": "borderline"
+    },
+    {
+      "id": "pos-borderline-brain",
+      "prompt": "Check our project memory notes from previous sessions before proposing a new migration approach.",
+      "expected": "brain-memory",
+      "type": "positive",
+      "split": "borderline"
+    },
+    {
+      "id": "pos-borderline-slang-ui",
+      "prompt": "Cái trang quản lý đơn hàng của t nhìn phèn và rối mắt quá, làm lại cho sạch gọn đi.",
+      "expected": "dashboard-ui",
+      "type": "positive",
+      "split": "borderline"
+    },
+    {
+      "id": "neg-borderline-env-read",
+      "prompt": "What port does the backend server listen on in src/server.ts?",
+      "expected": null,
+      "type": "negative",
+      "split": "borderline"
+    },
+    {
+      "id": "neg-borderline-metric-meaning",
+      "prompt": "What does the term p95 latency mean?",
+      "expected": null,
+      "type": "negative",
+      "split": "borderline",
+      "forbidden": ["principle-explain-the-number"]
+    },
+    {
+      "id": "neg-borderline-vi-api-field",
+      "prompt": "Thêm field email_verified vào response JSON của endpoint /api/profile, không đụng giao diện.",
+      "expected": null,
+      "type": "negative",
+      "split": "borderline",
+      "forbidden": ["dashboard-ui"]
+    },
+    {
+      "id": "neg-borderline-css-explain",
+      "prompt": "Explain what CSS flexbox justify-content: space-between does.",
+      "expected": null,
+      "type": "negative",
+      "split": "borderline",
+      "forbidden": ["dashboard-ui", "how"]
+    },
+    {
+      "id": "neg-borderline-docker-port",
+      "prompt": "Đổi port expose trong Dockerfile từ 3000 sang 8080 giúp.",
+      "expected": null,
+      "type": "negative",
+      "split": "borderline",
+      "forbidden": ["repo-readiness"]
+    },
+    {
+      "id": "neg-borderline-tla-concept",
+      "prompt": "Briefly define what a deadlock is in operating systems.",
+      "expected": null,
+      "type": "negative",
+      "split": "borderline",
+      "forbidden": ["formal-verify"]
+    }
+  ]
+}

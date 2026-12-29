@@ -16,23 +16,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: npm
+          bun-version: "1.5.0"
 
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Check frontmatter
-        run: npm run check-frontmatter
+        run: bun run check-frontmatter
 
       - name: Lint skills structure and links
-        run: npm run check-skills
+        run: bun run check-skills
 
       - name: Lint JS/MJS scripts
-        run: npm run lint
+        run: bun run lint
 
       - name: Test docs-lint action
         run: node --test .github/actions/docs-lint/lint.test.mjs

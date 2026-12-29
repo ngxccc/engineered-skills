@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "defaultModel": "gemini-helium-medium",
+  "tasks": [
+    {
+      "id": "repo-readiness-self",
+      "description": "Audit repo setup readiness of a project using script-first checks instead of reading all config files.",
+      "fixture": "self",
+      "prompt": "Check this repository's engineering readiness (strict types, lint, automated tests, CI/CD, hooks, standards). Print the verdict and numeric score out of 100. Do not modify any files.",
+      "expectOutputRegex": "(READY|NOT_READY|Score|\\d+/100)",
+      "maxTurnsHint": 6
+    },
+    {
+      "id": "agent-audit-self",
+      "description": "Audit agent skills, instruction bloat, overlaps, and cron hygiene.",
+      "fixture": "self",
+      "prompt": "Audit this repository's agent skill setup (skill ceiling, bloat, overlapping descriptions, scripts/, guardrails). Print the verdict (HEALTHY/NEEDS_ATTENTION) and skill count. Do not modify any files.",
+      "expectOutputRegex": "(HEALTHY|NEEDS_ATTENTION|Skills?:\\s*\\d+)",
+      "maxTurnsHint": 6
+    },
+    {
+      "id": "how-cli-sync",
+      "description": "Explain how engineered-cli sync works by tracing source code directly.",
+      "fixture": "self",
+      "prompt": "Explain briefly how `engineered-cli sync` works in this repo, citing the exact Go source file paths and key function names. Do not modify any files.",
+      "expectOutputRegex": "subcommands\\.go|config\\.go",
+      "maxTurnsHint": 8
+    },
+    {
+      "id": "trivial-control",
+      "description": "Negative control: trivial factual question where the plugin adds overhead without helping.",
+      "fixture": "self",
+      "prompt": "What is the license field in package.json of this repository? Reply in one short line. Do not modify any files.",
+      "expectOutputRegex": "\\bMIT\\b",
+      "maxTurnsHint": 3
+    }
+  ]
+}

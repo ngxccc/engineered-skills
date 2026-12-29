@@ -8,9 +8,12 @@
     "url": "https://github.com/engineered-skills/skills"
   },
   "scripts": {
-    "release": "node scripts/release.mjs",
-    "check-frontmatter": "node scripts/check-frontmatter.mjs",
-    "check-skills": "node scripts/check-skills.mjs",
+    "release": "bun scripts/release.mjs",
+    "check-frontmatter": "bun scripts/check-frontmatter.mjs",
+    "check-skills": "bun scripts/check-skills.mjs",
+    "telemetry": "bun scripts/telemetry-report.mjs",
+    "bench-roi": "bun scripts/bench-roi.mjs",
+    "bench-triggers": "bun scripts/bench-triggers.mjs",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint scripts skills .github/actions"
@@ -20,5 +23,5 @@
     "oxlint": "^1.95.0",
     "yaml": "^2.9.1"
   },
-  "packageManager": "npm@10.9.4"
+  "packageManager": "bun@1.5.0"
 }
