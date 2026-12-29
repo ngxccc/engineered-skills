@@ -55,3 +55,28 @@ func TestSharedFixturesParity(t *testing.T) {
 		})
 	}
 }
+
+func TestLintRootSkipsGeneratedAndVendorDirs(t *testing.T) {
+	root := t.TempDir()
+	for _, rel := range []string{
+		filepath.Join("node_modules", "pkg", "README.md"),
+		filepath.Join(".git", "notes.md"),
+		filepath.Join("docs", "nested", "guide.md"),
+	} {
+		full := filepath.Join(root, rel)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatalf("mkdir: %v", err)
+		}
+		if err := os.WriteFile(full, []byte("# API & Errors\n"), 0o644); err != nil {
+			t.Fatalf("write %s: %v", rel, err)
+		}
+	}
+
+	got, err := LintRoot(root, []string{"."})
+	if err != nil {
+		t.Fatalf("LintRoot: %v", err)
+	}
+	if len(got) != 1 || got[0].File != "docs/nested/guide.md" {
+		t.Fatalf("expected only docs/nested/guide.md, got %+v", got)
+	}
+}

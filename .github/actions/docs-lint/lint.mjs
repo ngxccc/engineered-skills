@@ -6,6 +6,21 @@ import { pathToFileURL } from "node:url";
 
 const DEFAULT_PATHS = [".github", "docs/standards", "AGENTS.md", "CLAUDE.md", "GLOSSARY.md"];
 
+const SKIP_DIRS = new Set([
+  ".git",
+  "node_modules",
+  "vendor",
+  "dist",
+  "bin",
+  "target",
+  ".next",
+  ".worktrees",
+  ".turbo",
+  ".cache",
+  "build",
+  "coverage",
+]);
+
 const RE_COMPOUND = /(?:^|\s)(?:&|and)(?:\s|$)/i;
 const RE_INLINE_CODE = /`[^`]*`/g;
 const RE_YAML_KEY_VAL = /^\s*(?:-\s*)?(label|name):\s*(.+?)\s*$/;
@@ -124,6 +139,7 @@ function walkFiles(target, out) {
   for (const entry of readdirSync(target, { withFileTypes: true })) {
     const full = join(target, entry.name);
     if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue;
       walkFiles(full, out);
       continue;
     }
