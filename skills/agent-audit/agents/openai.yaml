@@ -1,0 +1,5 @@
+interface:
+  display_name: "Agent Audit"
+  short_description: "Audit skills, cron timers, bloat, and token waste"
+policy:
+  allow_implicit_invocation: false

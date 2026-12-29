@@ -98,3 +98,15 @@ For each task, answer:
 For each ticket source, answer: what stops it filing the same ticket twice?
 
 A design is finished when every slot names a product (or, for the observability platform, a deliberate none) and every task and ticket source has an answer to every question.
+
+## The 5-Layer Software Factory
+
+Parallel agents amplify whatever quality the inner loop already produces. Build from the bottom up: lint/constraints -> clean legacy code -> self-verifying single agent -> parallel worktree orchestration (`Auto`, `Supervised`, or `Manual` merge modes, as in `poteto/noodle`).
+
+| Layer                         | Purpose                                                          | Primary References                                                                   | Mapped Skills Here                                                                     |
+| :---------------------------- | :--------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| **1. Intent**                 | Sharpen goals and understand code before editing                 | `cursor/plugins/pstack`, `poteto/how`                                                | `skill-router`, `/grill-with-docs`, `how`, `architect`                                 |
+| **2. Orchestration & Memory** | Delegate tasks across worktrees and retain Markdown lessons      | `poteto/noodle`, `poteto/brainmaxxing`                                               | `/chief-of-staff`, `/implement-spec`, `brain-memory`, `/agent-audit`                   |
+| **3. Codebase Control**       | Make bad patterns impossible via types, lint, and compiler rules | `facebook/react` compiler, strict linters                                            | `repo-readiness`, `/setup-repo`, `/setup-ts-deep-modules`, `typescript-best-practices` |
+| **4. No Proof, No Merge**     | Drive real flows and autonomously fuzz UI invariants             | `poteto/verification-skill-example`, `microsoft/playwright`, `antithesishq/bombadil` | `/create-verification-skill`, `/qa-audit`, `property-testing`, `code-review`           |
+| **5. Mathematical Proof**     | Check concurrent protocols and pure invariants formally          | `tlaplus/tlaplus`, `leanprover/lean4`                                                | `formal-verify`                                                                        |

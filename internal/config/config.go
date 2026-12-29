@@ -12,6 +12,7 @@ const ConfigPath = ".engineered-config.json"
 
 // SkillDependencies maps parent skills to their required child skills.
 var SkillDependencies = map[string][]string{
+	"benchmark-checklist":           {"principle-explain-the-number"},
 	"implement":                     {"tdd", "no-comments", "code-review", "git-flow", "principle-build-the-lever", "principle-make-operations-idempotent"},
 	"implement-spec":                {"tdd", "no-comments", "code-review", "principle-build-the-lever", "principle-make-operations-idempotent"},
 	"architect":                     {"principle-subtract-before-you-add", "principle-migrate-callers-then-delete-legacy-apis"},
@@ -26,13 +27,18 @@ var SkillDependencies = map[string][]string{
 	"wayfinder":                     {"grilling", "to-spec", "to-tickets"},
 	"grill-me":                      {"grilling"},
 	"retro":                         {"writing-for-agents", "principle-build-the-lever"},
-	"chief-of-staff":                {"research", "architect", "docs", "unslop", "to-spec", "to-tickets", "implement-spec", "qa-audit", "git-flow", "retro"},
+	"agent-audit":                   {"writing-for-agents"},
+	"skill-router":                  {"repo-readiness"},
+	"brain-memory":                  {"writing-for-agents"},
+	"formal-verify":                 {"property-testing"},
+	"chief-of-staff":                {"research", "how", "architect", "docs", "unslop", "to-spec", "to-tickets", "implement-spec", "qa-audit", "git-flow", "retro", "agent-audit", "repo-readiness", "brain-memory"},
 }
 
 // Profiles defines preset skill bundles partitioned by workflow phase and domain.
 var Profiles = map[string][]string{
 	"core": {
 		"ask-skills",
+		"skill-router",
 		"git-flow",
 		"diagnosing-bugs",
 		"tdd",
@@ -56,6 +62,7 @@ var Profiles = map[string][]string{
 	},
 	"frontend": {
 		"ask-skills",
+		"skill-router",
 		"git-flow",
 		"diagnosing-bugs",
 		"tdd",
@@ -84,15 +91,19 @@ var SkillTreeGroupOrder = []string{
 
 var skillGroupMap = map[string]string{
 	"ask-skills":                    "Core",
+	"skill-router":                  "Core",
 	"git-flow":                      "Core",
 	"diagnosing-bugs":               "Core",
 	"tdd":                           "Core",
 	"research":                      "Core",
+	"how":                           "Core",
+	"brain-memory":                  "Core",
 	"wayfinder":                     "Core",
 	"triage":                        "Core",
 	"chief-of-staff":                "Core",
 	"software-factory":              "Core",
 	"grill-with-docs":               "Plan",
+	"reframe":                       "Plan",
 	"grill-me":                      "Plan",
 	"grilling":                      "Plan",
 	"domain-modeling":               "Plan",
@@ -110,8 +121,13 @@ var skillGroupMap = map[string]string{
 	"create-verification-skill":     "Verify",
 	"maintain-verification-skill":   "Verify",
 	"qa-audit":                      "Verify",
+	"repo-readiness":                "Verify",
+	"agent-audit":                   "Verify",
 	"benchmark-checklist":           "Verify",
+	"property-testing":              "Verify",
+	"formal-verify":                 "Verify",
 	"code-review":                   "Verify",
+	"interrogate":                   "Verify",
 	"blast-radius":                  "Verify",
 	"security-audit":                "Verify",
 	"arena":                         "Verify",

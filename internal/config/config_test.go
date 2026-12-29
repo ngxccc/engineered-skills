@@ -37,7 +37,7 @@ func TestGetProfileSkillsAndResolveDependencies(t *testing.T) {
 	if !ok {
 		t.Fatal("expected core profile to exist")
 	}
-	for _, want := range []string{"ask-skills", "git-flow", "diagnosing-bugs", "tdd"} {
+	for _, want := range []string{"ask-skills", "skill-router", "git-flow", "diagnosing-bugs", "tdd"} {
 		if !slices.Contains(got, want) {
 			t.Errorf("core profile missing %q in %v", want, got)
 		}

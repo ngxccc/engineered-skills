@@ -37,6 +37,17 @@ Keep a concept's definition, rules, and caveats co-located under one heading. Sp
 4. **Single source of truth:** Never restate `package.json` scripts, directory layouts, or `--help` output that the agent can inspect directly.
 5. **Delete no-ops:** Cut any sentence that does not change agent behavior versus model defaults. Run `/unslop` on long prose docs.
 
+## 4. Skill contract and trust graduation
+
+When creating or revising a skill from observed work (a task explained twice), include four compact blocks:
+
+- **When:** crisp trigger condition (event or request).
+- **Steps:** ordered actions, pushing fixed steps into `scripts/` instead of prose.
+- **Never:** hard boundaries (e.g., never guess missing data, ask first).
+- **Proof:** observable evidence required before claiming done (test output, exit code, link, file, or screenshot).
+
+Graduate trust in four steps before attaching a recurring schedule: **1. Watch** (run together once) -> **2. Correct** (fix on the spot) -> **3. Save** (turn the clean run into a skill) -> **4. Automate** (schedule only after one short command succeeds first try). Keep active skills lean; past ~100 skills, overlapping triggers degrade routing.
+
 ## When to skip
 
 - Do not split a <40-line skill into `references/` files unless a branch carries heavy reference material most runs never touch.
@@ -44,4 +55,4 @@ Keep a concept's definition, rules, and caveats co-located under one heading. Sp
 ## Done when
 
 - Every rule is one concrete action or checkable criterion, with no prose bloat or duplicated environment facts.
-- `npm run check-skills` (and `check-frontmatter`) passes.
+- `bun run check-skills` (and `check-frontmatter`) passes.

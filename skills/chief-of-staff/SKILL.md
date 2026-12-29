@@ -13,12 +13,21 @@ You are the coordinator. Your own context stays clean for planning, gatekeeping,
 ## Strict Delegation Rules
 
 1. **Never do heavy work in the main context.** Do not read large codebases, write application code, or debug failing test loops yourself. Spawn a fresh subagent with a clear role, goal, scope, and **context pointers** (`AGENTS.md`, `GLOSSARY.md`, wiki `index.md`, files, issues, and the exact `../<skill>/SKILL.md` path it must follow).
-2. **Isolate writers and verifiers.** Never let the same subagent that wrote code run the final review or QA pass.
-3. **Relay outcomes, not transcripts.** When a subagent finishes, summarize only the verdict, changed files, test/gate evidence, and any decision the user must make.
+2. **Few specialists beat a crowd.** Keep one coordinator and reuse narrow specialist roles that recur weekly or need separate tools; fold one-off tasks into the main flow instead of inventing extra agents.
+3. **Isolate writers and verifiers.** Never let the same subagent that wrote code run the final review or QA pass.
+4. **Relay outcomes with proof, not transcripts.** Every subagent handoff must include verdict, changed files, exact proof (test/lint output, exit code, link, file path, or screenshot), and any decision the user must make.
 
 ## End-to-End Pipeline (1 Plan Human Gate)
 
-Run phases 1–2 automatically, stop at Phase 3 for user approval, then run phases 4–6 automatically.
+Run Phase 0 when intent is ambiguous, run Phases 1–2 automatically, stop at Phase 3 for user approval, then run Phases 4–6 automatically.
+
+### Phase 0: Intent Restatement Gate
+
+Before spawning Phase 1 subagents on an open-ended or ambiguous request, restate three points in plain words and confirm them with the user (skip only when the request already has an unambiguous spec):
+
+- **Goal:** observable end state, not implementation steps.
+- **Problem:** why this task exists.
+- **Limits:** what must not be touched or decided silently.
 
 ### Phase 1: Research and Design (Subagents)
 
@@ -59,4 +68,4 @@ Keep durable cross-session memory in a **wiki** (`index.md` plus one page per de
 
 - **Query** `index.md` before briefing Phase 1–2 subagents.
 - **Ingest** durable decisions, corrections, and findings with dates and commit hashes (`As of <repo>@<sha>`), never bare present-tense claims about code.
-- **Retro:** On ~1 in 5 subagent runs (and after any friction, retry, or gate failure), spawn a subagent following `../retro/SKILL.md` and `../principle-build-the-lever/SKILL.md` to turn repeat mistakes into lint/CI checks or scripts.
+- **Retro & Upkeep:** On ~1 in 5 subagent runs (and after any friction, retry, or gate failure), spawn a subagent following `../retro/SKILL.md` and `../principle-build-the-lever/SKILL.md` to turn repeat mistakes into lint/CI checks or scripts. Periodically run `../agent-audit/SKILL.md` (via `/agent-audit`) to prune overlapping roles, sub-hourly timers, bloated instructions, and context sprawl.

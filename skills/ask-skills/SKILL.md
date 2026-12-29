@@ -59,6 +59,8 @@ A starting situation that generates work, then merges onto the main flow.
 
 Not feature work, upkeep.
 
+- **`repo-readiness`**: run first on a new or inherited repo to audit setup with a deterministic script (strict types, lint/format/boundaries, automated tests, E2E and `verify-<app>`, CI/CD gates, pre-commit hooks, `AGENTS.md`/`docs/standards/`, lockfile, `.env` hygiene). Hands off each gap to `/setup-repo`, `/setup-ts-deep-modules`, `/create-verification-skill`, `tdd`, or `security-audit`.
+- **`/agent-audit`**: run periodically to inspect all skills, instruction files, and scheduled workflows for token waste, skill sprawl (~100 ceiling), overlapping descriptions, sub-hourly cron timers, and fixed steps that should become scripts.
 - **`/improve-codebase-architecture`**: run whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**, from repo shape (duplicated modules, lockfile sprawl, dead config) down to individual modules; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/architect`** (below) is the bench you design the chosen one on.
 
 ## Vocabulary underneath
@@ -102,6 +104,13 @@ Off the main flow entirely.
 - **`/typescript-best-practices`**: enforce strict TypeScript type-system and boundary discipline (discriminated unions, branded IDs, `unknown` over `any`, `never` exhaustiveness, and `tsconfig`/`oxlint` gates).
 - **`/unslop`**: edit docs, specs, PR bodies, and commit messages to remove AI writing patterns using 24 concrete rules.
 - **`/dashboard-ui`**: in-app UI and design system for dashboards, data tables, forms, modals, and settings screens with full tokens, responsive layouts, and anti-slop rules.
+- **`how`**: explain how a subsystem or flow works (single-pass or parallel non-overlapping explorers), trace `why` it exists via ADRs/git history, or run an optional architecture critique pass.
+- **`reframe`**: translate fuzzy requests into precise engineering terms and sharpen modest prompts into deeper goals with a hard verification floor.
+- **`/interrogate`**: adversarial multi-angle stress test on a change or design that keeps only findings backed by execution proof or exact code traces.
+- **`brain-memory`**: persistent Markdown memory vault under `brain/` with `index.md` (`recall`, `reflect`, `ruminate`, `meditate`) and a deterministic index rebuild script.
+- **`property-testing`**: invariant-based testing (`fast-check`, `Hypothesis`, Go `rapid`, Rust `proptest`) and autonomous browser/TUI exploration with `@antithesishq/bombadil`.
+- **`formal-verify`**: mathematical verification for high-risk cores using TLA+ state-machine checking and Lean 4 theorem proving.
+- **`skill-router`**: model-invoked auto-dispatcher that selects the right skill or workflow chain, restates Goal/Problem/Limits when ambiguous, runs scripts before LLM exploration, respects user-invoked gates, and requires proof before completion.
 
 ## Precondition
 

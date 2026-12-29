@@ -12,7 +12,7 @@ Two ways in, two philosophies. Link skills directly from this central repository
 
 We use a **Hybrid 2-Tier** model to balance instant availability with clean context windows:
 
-- **Tier 1: Core Skills (Global)** — Essential skills (`ask-skills`, `git-flow`, `diagnosing-bugs`, `tdd`) linked once to user home directories (`~/.claude/skills`, `~/.omp/agent/skills`, `~/.agents/skills`). Always available across all repos with zero setup.
+- **Tier 1: Core Skills (Global)** — Essential skills (`ask-skills`, `skill-router`, `git-flow`, `diagnosing-bugs`, `tdd`) linked once to user home directories (`~/.claude/skills`, `~/.omp/agent/skills`, `~/.agents/skills`). Always available across all repos with zero setup.
 - **Tier 2: Domain Skills (Per-Project)** — Specialized or heavy skills (e.g. `dashboard-ui`, `wayfinder`, `to-tickets`) toggled only when a specific project needs them.
 
 #### Tier 1: Install Global Core Skills (One-time Setup)
@@ -53,13 +53,21 @@ engineered-cli
 
 Available Profiles:
 
-- `core`: `ask-skills`, `git-flow`, `diagnosing-bugs`, `tdd`
+- `core`: `ask-skills`, `skill-router`, `git-flow`, `diagnosing-bugs`, `tdd`
 - `plan`: `grill-with-docs`, `architect`, `to-spec`, `to-tickets`
 - `build`: `implement`, `architect`, `no-comments`
 - `verify`: `create-verification-skill`, `maintain-verification-skill`, `qa-audit`, `benchmark-checklist`
 - `frontend`: `core` + `dashboard-ui`, `typescript-best-practices`
 - `writing`: `writing-for-agents`, `writing-flashcards`, `writing-atomic-notes`, `unslop`
 - `full`: all available skills
+
+#### Plugin Mode (Antigravity, Claude Code & Cursor)
+
+Running this repo as a plugin gives stronger automatic triggering than loose skills alone: it adds a compact always-on router rule (`rules/AGENTS.md` for Antigravity, `.cursor-plugin/rules/router.mdc` for Cursor) plus lightweight `SessionStart` / `PostToolUse` hooks (`hooks.json` / `hooks/hooks.json`) that remind the agent about `skill-router` and `brain/index.md`, and auto-rebuild `brain/index.md` whenever a note under `brain/` changes.
+
+- **Antigravity (`agy`):** `plugin.json`, `hooks.json`, `rules/AGENTS.md` (validate with `agy plugin validate . --strict`, install with `agy plugin install .`).
+- **Claude Code:** `.claude-plugin/plugin.json`, `hooks/hooks.json` (validate with `claude plugin validate .`, load with `claude --plugin-dir /path/to/engineered-skills`).
+- **Cursor:** `.cursor-plugin/plugin.json`, `.cursor-plugin/rules/router.mdc`.
 
 #### Manual Symlink Fallback
 
@@ -117,6 +125,7 @@ Skills used daily for code work.
 - **[wayfinder](./skills/wayfinder/SKILL.md)** — Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker — resolve them one at a time until the way to the destination is clear.
 - **[implement-spec](./skills/implement-spec/SKILL.md)** — Implement an entire spec on an integration branch, running subagents across the task graph in parallel.
 - **[retro](./skills/retro/SKILL.md)** — Conduct a retrospective on a coding session, improving the agent's environment (architecture, types/lint, tests, standards) for future runs.
+- **[agent-audit](./skills/agent-audit/SKILL.md)** — Audit an AI agent and skills setup for token waste, skill sprawl (~100 ceiling), overlapping descriptions, bloated `SKILL.md`/`AGENTS.md` files, sub-hourly cron triggers, and script-extraction candidates.
 - **[create-verification-skill](./skills/create-verification-skill/SKILL.md)** — Generate a project-local verification skill (`verify-<app>`) and user-POV feature map, proved end-to-end before handoff.
 - **[maintain-verification-skill](./skills/maintain-verification-skill/SKILL.md)** — Audit a project's `verify-<app>` skill and feature map against source code and live execution without editing product code.
 - **[qa-audit](./skills/qa-audit/SKILL.md)** — Spawn a fresh read-only QA subagent to run `verify-<app>` like a real user, vet perf with `/benchmark-checklist`, and draft deduplicated bug reports.
@@ -124,6 +133,7 @@ Skills used daily for code work.
 - **[principle-make-operations-idempotent](./skills/principle-make-operations-idempotent/SKILL.md)** — Make state-mutating operations safe to rerun and recover cleanly from partial runs.
 - **[principle-migrate-callers-then-delete-legacy-apis](./skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md)** — Migrate all internal callers and delete legacy APIs in the same wave instead of keeping compatibility shims.
 - **[principle-subtract-before-you-add](./skills/principle-subtract-before-you-add/SKILL.md)** — Delete dead paths and simplify existing layers before introducing new abstractions.
+- **[interrogate](./skills/interrogate/SKILL.md)** — Run an adversarial multi-angle stress test on a change or design, keeping only findings backed by concrete execution or code-trace evidence.
 - **[arena](./skills/arena/SKILL.md)** — Spawn parallel candidates in isolated workspaces against an explicit rubric, cross-judge, pick one base, graft winning parts, and verify.
 - **[benchmark-checklist](./skills/benchmark-checklist/SKILL.md)** — Vet a performance measurement (limiter, tuning, limits, errors, repeatability, relevance, and work done) before reporting or acting on it.
 
@@ -142,6 +152,16 @@ Skills used daily for code work.
 - **[blast-radius](./skills/blast-radius/SKILL.md)** — Find what a change could break beyond the diff and prove the key safety invariant by running real code.
 - **[no-comments](./skills/no-comments/SKILL.md)** — Strip ~99% of code comments, dead commented-out blocks, and unverified lint/type suppressions from a diff or target path before review.
 - **[typescript-best-practices](./skills/typescript-best-practices/SKILL.md)** — Enforce strict TypeScript type-system and boundary discipline (discriminated unions, branded types, `unknown` over `any`, `never` exhaustiveness, and `tsconfig`/`oxlint` gates).
+- **[repo-readiness](./skills/repo-readiness/SKILL.md)** — Deterministically audit whether a repo meets baseline engineering and AI-agent readiness (strict types, lint/format/boundaries, automated tests, E2E and `verify-<app>`, CI/CD gates, pre-commit hooks, standards, lockfile, and `.env` hygiene).
+- **[skill-router](./skills/skill-router/SKILL.md)** — Automatically classify a request and route it to the right skill or workflow chain while honoring invocation boundaries, intent restatement, script-first checks, and proof-before-done gates.
+- **[how](./skills/how/SKILL.md)** — Explain how a subsystem or runtime flow works, trace why it exists (ADRs/git history), or run an independent architecture critique pass modeled on `poteto/how`.
+- **[reframe](./skills/reframe/SKILL.md)** — Reframe fuzzy requirements with precise engineering vocabulary and sharpen modest prompts into deeper, verification-backed goals (`pstack` `reframe` + `sharpen`).
+- **[brain-memory](./skills/brain-memory/SKILL.md)** — Persistent Markdown memory vault (`brain/` + `index.md`) modeled on `poteto/brainmaxxing`, supporting recall, reflect, ruminate, and meditate with a deterministic index script.
+- **[property-testing](./skills/property-testing/SKILL.md)** — Property-based tests (`fast-check`, `Hypothesis`, Go `rapid`, Rust `proptest`) and autonomous UI exploration with `@antithesishq/bombadil`.
+- **[formal-verify](./skills/formal-verify/SKILL.md)** — Formal verification decision ladder, workflow, and starter templates for TLA+ (`tlaplus/tlaplus`) and Lean 4 (`leanprover/lean4`).
+- **[principle-prove-it-works](./skills/principle-prove-it-works/SKILL.md)** — Verify every change against real artifacts directly; reject proxies like timestamps, caches, self-reports, or "it compiles".
+- **[principle-explain-the-number](./skills/principle-explain-the-number/SKILL.md)** — Name the limiting factor, prove the real work ran, and rule out noise before trusting or reporting any metric or speedup.
+- **[principle-sequence-verifiable-units](./skills/principle-sequence-verifiable-units/SKILL.md)** — Slice multi-step edits, migrations, and stacked PRs into small units that end in a verifiable state before starting the next.
 
 ### Productivity
 
@@ -159,3 +179,7 @@ General workflow tools, not code-specific.
 - **[dashboard-ui](./skills/dashboard-ui/SKILL.md)** — In-app UI and design system for dashboards, data tables, forms, modals, and settings screens.
 - **[writing-for-agents](./skills/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
 - **[unslop](./skills/unslop/SKILL.md)** — Edit text, docs, specs, PR bodies, and commit messages to remove AI writing patterns using 24 concrete rules.
+
+### Guides
+
+- **[Poteto / Lauren Tan Field Manual](./docs/guides/poteto-field-manual.md)** — Synthesized reference mapping the Inverted Trust Pyramid, Deepcoding, High Output Management, 12 Grok Bot rules, 5-layer Software Factory repos, and all 7 `pstack` principles to skills in this repo.

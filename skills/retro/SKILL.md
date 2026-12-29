@@ -39,6 +39,8 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 6. Present these candidates to the user, in order of severity, naming the mistake evidence, the chosen enforcement level, and why any higher level could not be used.
 
+7. **Script and automate only after a clean run.** For recurring manual steps found in the session, follow **Watch -> Correct -> Save -> Automate**: run the procedure once cleanly, extract fixed steps into a script in `scripts/`, save the skill with `when` / `steps` / `never` / `proof`, and only then wire a schedule or CI trigger (event-based first, hourly ceiling max). When auditing the broader setup across many skills or timers, hand off to `/agent-audit` or `repo-readiness`.
+
 ## Reference
 
 ### Implementation vs Review

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Interrogate"
+  short_description: "Adversarial stress-test requiring execution evidence"
+policy:
+  allow_implicit_invocation: false
