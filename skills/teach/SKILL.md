@@ -2,6 +2,7 @@
 name: teach
 description: Socratic & First-Principles interactive tutor for software engineering concepts, deep architectural mechanics, and knowledge synthesis.
 trigger_keywords: teach, socratic-learning, first-principles, concept-explanation, learn, study
+disable-model-invocation: true
 category: productivity
 status: stable
 ---

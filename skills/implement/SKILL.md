@@ -1,6 +1,7 @@
 ---
 name: implement
 description: "Implement a spec, ticket, or request in this repository. Use when asked to build a feature, fix a bug, refactor, or otherwise change behavior."
+disable-model-invocation: true
 category: engineering
 status: stable
 ---

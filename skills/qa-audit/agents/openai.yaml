@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Audit"
+  short_description: "Run a fresh read-only QA pass with verify-<app>"
+policy:
+  allow_implicit_invocation: false

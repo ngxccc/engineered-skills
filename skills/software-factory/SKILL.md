@@ -51,7 +51,7 @@ _Avoid_: observability, logs, monitoring, dashboard
 
 A design has two halves: the **services**, each a slot filled with a product, and the **tasks** whose runs move work through them.
 
-Start from the user's problem, not the factory: untriaged tickets, PRs waiting for automated review, a stricter automated check to migrate to, bugs nobody reads. When the user names a problem or doesn't know what to build, read [EXAMPLE-TASKS.md](EXAMPLE-TASKS.md) for the tasks that solve common ones.
+Start from the user's problem, not the factory: untriaged tickets, PRs waiting for automated review, a stricter automated check to migrate to, bugs nobody reads. When the user names a problem or doesn't know what to build, read [EXAMPLE-TASKS.md](references/EXAMPLE-TASKS.md) for the tasks that solve common ones.
 
 ### Start slow
 
@@ -78,10 +78,10 @@ Each service is a slot. One product can fill several slots, and one server can h
 
 When the user is choosing a product for a slot, read that slot's survey to get oriented, then research the current options yourself; each survey groups the options by type and lists the questions that decide the slot:
 
-- [TICKET-TRACKERS.md](TICKET-TRACKERS.md)
-- [GIT-HOSTS.md](GIT-HOSTS.md)
-- [RUNNERS.md](RUNNERS.md)
-- [OBSERVABILITY-PLATFORMS.md](OBSERVABILITY-PLATFORMS.md)
+- [TICKET-TRACKERS.md](references/TICKET-TRACKERS.md)
+- [GIT-HOSTS.md](references/GIT-HOSTS.md)
+- [RUNNERS.md](references/RUNNERS.md)
+- [OBSERVABILITY-PLATFORMS.md](references/OBSERVABILITY-PLATFORMS.md)
 
 Buy the services and build the tasks: the tasks carry the user's design, the services are generic. Favour an off-the-shelf ticket tracker: it is robust, people already know it, and outside users are easy to let in.
 

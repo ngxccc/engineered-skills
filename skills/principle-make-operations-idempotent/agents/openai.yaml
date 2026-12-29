@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle: Make Operations Idempotent"
+  short_description: "Design state-changing operations to converge safely on reruns"
+policy:
+  allow_implicit_invocation: false

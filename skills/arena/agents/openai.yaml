@@ -1,0 +1,5 @@
+interface:
+  display_name: "Arena"
+  short_description: "Run parallel candidates against a rubric and graft winners"
+policy:
+  allow_implicit_invocation: false

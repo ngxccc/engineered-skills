@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maintain Verification Skill"
+  short_description: "Audit a project verify-<app> skill against source and live runs"
+policy:
+  allow_implicit_invocation: false

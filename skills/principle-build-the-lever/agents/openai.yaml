@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle: Build the Lever"
+  short_description: "Build a rerunnable script or codemod for non-trivial work"
+policy:
+  allow_implicit_invocation: false

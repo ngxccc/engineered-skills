@@ -165,6 +165,36 @@ for (const file of skillFiles(join(root, "skills"))) {
       errors.push(`${rel}: ${data.status} skill must not be listed in README.md`);
     }
   }
+
+  const isUserInvoked = data?.["disable-model-invocation"] === true;
+  const openAiYamlPath = join(dirname(file), "agents", "openai.yaml");
+  if (existsSync(openAiYamlPath)) {
+    const yamlDoc = parseDocument(readFileSync(openAiYamlPath, "utf8"), {
+      strict: true,
+      uniqueKeys: true,
+    });
+    if (yamlDoc.errors.length > 0) {
+      errors.push(
+        `skills/${dirName}/agents/openai.yaml: invalid YAML: ${yamlDoc.errors[0].message.split("\n")[0]}`,
+      );
+    } else {
+      const yamlData = yamlDoc.toJS();
+      const allowImplicit = yamlData?.policy?.allow_implicit_invocation;
+      if (isUserInvoked && allowImplicit !== false) {
+        errors.push(
+          `skills/${dirName}/agents/openai.yaml: user-invoked skill requires policy.allow_implicit_invocation: false`,
+        );
+      } else if (!isUserInvoked && allowImplicit === false) {
+        errors.push(
+          `${rel}: agents/openai.yaml sets policy.allow_implicit_invocation: false, so SKILL.md requires disable-model-invocation: true`,
+        );
+      }
+    }
+  } else if (isUserInvoked) {
+    errors.push(
+      `skills/${dirName}/agents/openai.yaml: missing for user-invoked skill (set policy.allow_implicit_invocation: false)`,
+    );
+  }
 }
 
 for (const w of warnings) {
